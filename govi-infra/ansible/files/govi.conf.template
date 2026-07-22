@@ -1,0 +1,160 @@
+# Template của nginx official image: entrypoint chạy envsubst thay ${API_DOMAIN},
+# ${PORTAL_DOMAIN}, ${AUTH_DOMAIN}, ${OBS_DOMAIN} rồi đổ ra /etc/nginx/conf.d/govi.conf.
+# Biến của nginx ($host, $remote_addr…) an toàn vì envsubst chỉ thay đúng những tên
+# có trong môi trường — nhớ khai đủ cả bốn ở `environment:` của nginx trong stack.yml,
+# thiếu một cái là server_name tương ứng bị thay thành rỗng.
+
+# DNS nội bộ của Docker. Có dòng này + proxy_pass qua biến thì nginx VẪN KHỞI ĐỘNG
+# được khi backend/portal chưa chạy (thay vì chết vì "host not found in upstream").
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+# Chứng chỉ nằm ở /etc/nginx/certs — site.yml đặt sẵn cert TỰ KÝ để nginx luôn
+# khởi động được; issue-cert.sh sau đó ghi đè bằng cert thật của Let's Encrypt.
+# Nhờ vậy không có vòng lặp "nginx cần cert / certbot cần nginx".
+
+server {
+    listen 80 default_server;
+    server_name _;
+
+    # Certbot xác thực quyền sở hữu domain qua đường này (HTTP-01).
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ── Backend (FastAPI) ────────────────────────────────────────────────────────
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${API_DOMAIN};
+
+    ssl_certificate     /etc/nginx/certs/${API_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/${API_DOMAIN}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+
+    client_max_body_size 25m;   # người dân upload ảnh giấy tờ cho OCR
+
+    location / {
+        set $upstream_backend backend:8000;
+        proxy_pass http://$upstream_backend;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+
+        proxy_connect_timeout 10s;
+        proxy_read_timeout    120s;   # /api/v1/ai/* gọi Claude, chờ lâu hơn thường
+    }
+}
+
+# ── Portal (Next.js) — deploy sau; chưa có thì nginx trả 502, không sập ───────
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${PORTAL_DOMAIN};
+
+    ssl_certificate     /etc/nginx/certs/${PORTAL_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/${PORTAL_DOMAIN}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+
+    location / {
+        set $upstream_portal portal:3000;
+        proxy_pass http://$upstream_portal;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade           $http_upgrade;
+        proxy_set_header Connection        "upgrade";
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+
+        proxy_read_timeout 120s;
+    }
+}
+
+# ── Keycloak (máy chủ định danh) ─────────────────────────────────────────────
+# Người dân/cán bộ KHÔNG bao giờ thấy giao diện này: portal tự vẽ form đăng nhập,
+# gửi về backend, backend mới gọi Keycloak. Domain này mở ra ngoài chỉ vì hai lý do:
+#   1. `terraform -chdir=terraform/keycloak apply` cần gọi Admin API từ máy dev.
+#   2. Vào admin console lúc cần soi realm bằng mắt.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${AUTH_DOMAIN};
+
+    ssl_certificate     /etc/nginx/certs/${AUTH_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/${AUTH_DOMAIN}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+
+    location / {
+        set $upstream_keycloak keycloak:8080;
+        proxy_pass http://$upstream_keycloak;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        # Thiếu hai header dưới thì Keycloak sinh link/issuer theo cổng nội bộ 8080.
+        proxy_set_header X-Forwarded-Host  $host;
+        proxy_set_header X-Forwarded-Port  443;
+
+        # Token + cookie phiên của Keycloak dài hơn mặc định 4k/8k.
+        proxy_buffer_size   16k;
+        proxy_buffers       8 16k;
+        proxy_busy_buffers_size 32k;
+
+        proxy_connect_timeout 10s;
+        proxy_read_timeout    120s;
+    }
+}
+
+# ── SigNoz (quan trắc: trace / log / metric) ─────────────────────────────────
+# CHỈ giao diện web ra tới đây. Cổng nhận telemetry (OTLP 4317/4318) CỐ Ý không
+# publish và không có vhost: bản self-hosted của SigNoz KHÔNG có ingestion key,
+# hở ra Internet là ai cũng bơm được dữ liệu rác vào ClickHouse. Backend bắn
+# telemetry qua mạng overlay govi-net, không đi vòng ra ngoài.
+#
+# SigNoz có màn đăng nhập riêng, và tài khoản quản trị đã được tạo sẵn lúc khởi
+# động đầu (SIGNOZ_USER_ROOT_* trong signoz/casting.yaml) nên không còn khe hở
+# "ai đăng ký trước thì thành admin".
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${OBS_DOMAIN};
+
+    ssl_certificate     /etc/nginx/certs/${OBS_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/${OBS_DOMAIN}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+
+    location / {
+        # `signoz-ui` là alias đặt trong signoz/casting.yaml, không phải tên
+        # service của Foundry — họ đổi quy ước đặt tên cũng không phải sửa ở đây.
+        set $upstream_signoz signoz-ui:8080;
+        proxy_pass http://$upstream_signoz;
+
+        proxy_http_version 1.1;
+        # Giao diện SigNoz dùng WebSocket cho biểu đồ chạy trực tiếp.
+        proxy_set_header Upgrade           $http_upgrade;
+        proxy_set_header Connection        "upgrade";
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+
+        proxy_connect_timeout 10s;
+        # Truy vấn trace/log trên dải thời gian rộng chạy lâu hơn request thường.
+        proxy_read_timeout    300s;
+    }
+}

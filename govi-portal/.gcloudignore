@@ -1,0 +1,13 @@
+# Những gì KHÔNG upload lên Cloud Build. Thiếu file này gcloud lấy .gitignore làm
+# chuẩn, mà .gitignore không loại .git/ nên context phình vô ích.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+.next
+*.tsbuildinfo
+
+# Ảnh gốc để dựng favicon/og — không cần đẩy lên Cloud Build.
+design

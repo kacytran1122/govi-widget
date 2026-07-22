@@ -1,0 +1,207 @@
+name: Build & Deploy — backend
+
+# Push lên main là build + deploy. Nút "Run workflow" để deploy tay khi cần.
+#
+# Monorepo: chỉ chạy khi govi-backend/ đổi. GitHub KHÔNG cho dùng đồng thời
+# `paths` và `paths-ignore` trong cùng một event, nên phần loại trừ .md/docs
+# viết bằng mẫu phủ định ngay trong `paths`.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "govi-backend/**"
+      - "!govi-backend/**.md"
+      - "!govi-backend/docs/**"
+      # Sửa chính workflow này thì chạy lại luôn — không thì mọi thay đổi ở đây
+      # phải chờ một commit backend vô can mới biết đúng sai.
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+# Đẩy liên tiếp thì huỷ lượt cũ — tránh hai bản deploy giẫm chân nhau trên VM.
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write # BẮT BUỘC: token OIDC để đổi lấy quyền GCP (không dùng key JSON)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: govi-backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài dependencies + chạy pytest
+        env:
+          ENVIRONMENT: test
+          AUTH_BYPASS: "false"
+          AI_RATE_LIMIT_PER_MINUTE: "0"
+        run: |
+          python -m pip install -U pip
+          pip install -e ".[dev]"
+          python -m pytest -q
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Thiếu biến thì google-github-actions/auth chỉ báo "must specify exactly one
+      # of workload_identity_provider or credentials_json" — không nói thiếu cái nào.
+      # Bước này chỉ đúng tên biến rỗng, đỡ mò.
+      - name: Kiểm tra biến CI
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || secrets.GCP_PROJECT_ID }}
+          GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER || secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT || secrets.GCP_SERVICE_ACCOUNT }}
+          GCP_REGION: ${{ vars.GCP_REGION || secrets.GCP_REGION }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || secrets.GCP_ZONE }}
+          API_DOMAIN: ${{ vars.API_DOMAIN || secrets.API_DOMAIN }}
+        run: |
+          # Ngữ cảnh run, in TRƯỚC khi kiểm: biến chỉ phân giải trong đúng một số
+          # ngữ cảnh, nên "thiếu biến" và "chạy sai ref/fork" nhìn giống hệt nhau
+          # nếu không in ra. Đã mất một vòng chẩn đoán vì đúng chỗ này.
+          echo "repository=$GITHUB_REPOSITORY ref=$GITHUB_REF event=$GITHUB_EVENT_NAME"
+          echo "fork=${{ github.event.repository.fork }} visibility=${{ github.event.repository.visibility }}"
+
+          missing=""
+          for k in GCP_PROJECT_ID GCP_WORKLOAD_IDENTITY_PROVIDER GCP_SERVICE_ACCOUNT \
+                   GCP_REGION GCP_ZONE API_DOMAIN; do
+            # Chỉ in rỗng/có, KHÔNG in giá trị — API_DOMAIN thì vô hại nhưng bốn
+            # cái kia là định danh hạ tầng, không cần nằm trong log công khai.
+            if [ -n "${!k}" ]; then echo "  $k = có"; else echo "  $k = RỖNG"; missing="$missing $k"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Thiếu biến CI:$missing"
+            echo "Khai ở Settings → Secrets and variables → Actions (tab Variables)," >&2
+            echo "hoặc cấp organization và nhớ cho repo này vào Repository access." >&2
+            echo "Nếu dòng repository= ở trên không phải Cyra-Labs/govi-widget, hoặc" >&2
+            echo "fork=true, thì biến không thiếu — chỉ là run này không được đọc." >&2
+            exit 1
+          fi
+          echo "đủ 6 biến."
+
+      # Đổi OIDC token của GitHub lấy access token GCP qua Workload Identity
+      # Federation. Không có service-account key nào nằm trong repo.
+      - name: Auth vào Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID || secrets.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER || secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT || secrets.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      # working-directory BẮT BUỘC trong monorepo: `builds submit` upload thư mục
+      # hiện tại làm build context. Chạy ở gốc là nuốt cả 4 dự án và Dockerfile
+      # trong cloudbuild.yaml sẽ trỏ sai. Ở đây context đúng bằng repo cũ.
+      - name: Build image trên Cloud Build
+        id: build
+        working-directory: govi-backend
+        env:
+          REGION: ${{ vars.GCP_REGION || secrets.GCP_REGION }}
+          PROJECT: ${{ vars.GCP_PROJECT_ID || secrets.GCP_PROJECT_ID }}
+          SA: ${{ vars.GCP_SERVICE_ACCOUNT || secrets.GCP_SERVICE_ACCOUNT }}
+        run: |
+          IMAGE="${REGION}-docker.pkg.dev/${PROJECT}/govi/backend"
+          SHA="${GITHUB_SHA::7}"
+          echo "image=${IMAGE}:${SHA}" >>"$GITHUB_OUTPUT"
+
+          gcloud builds submit \
+            --project "$PROJECT" \
+            --region "$REGION" \
+            --config cloudbuild.yaml \
+            --substitutions "_IMAGE=${IMAGE},_SA=${SA},SHORT_SHA=${SHA}"
+
+      # Quét image VỪA BUILD, trước khi nó lên VM. Quét mã nguồn (workflow
+      # security-scan.yml) không thấy được tầng này: phần lớn CVE của một image
+      # Python nằm ở gói hệ điều hành của python:3.12-slim, không ở pyproject.toml.
+      #
+      # Trivy đọc image thẳng từ Artifact Registry (không cần docker pull về
+      # runner) nên cần token của registry — dùng luôn access token OIDC vừa đổi
+      # được ở bước Auth, không có key nào phát sinh thêm.
+      - name: Lấy token registry cho Trivy
+        id: regtoken
+        run: |
+          T="$(gcloud auth print-access-token)"
+          echo "::add-mask::$T"
+          echo "token=$T" >>"$GITHUB_OUTPUT"
+
+      # Chạy Trivy bằng image GHCR chứ KHÔNG dùng aquasecurity/trivy-action: action
+      # đó cài binary qua contrib/install.sh tải từ GitHub Releases, và bước đó đã
+      # đổ thật ở lượt chạy đầu (rate limit của API GitHub trên runner chung).
+      - name: Báo cáo lỗ hổng image
+        env:
+          IMAGE: ${{ steps.build.outputs.image }}
+          TOKEN: ${{ steps.regtoken.outputs.token }}
+        run: |
+          mkdir -p /tmp/trivy-cache
+          docker run --rm \
+            -v /tmp/trivy-cache:/root/.cache/trivy \
+            -e TRIVY_USERNAME=oauth2accesstoken \
+            -e TRIVY_PASSWORD="$TOKEN" \
+            ghcr.io/aquasecurity/trivy:0.68.2 image "$IMAGE" \
+            --scanners vuln \
+            --severity MEDIUM,HIGH,CRITICAL \
+            --exit-code 0 \
+            --no-progress --skip-version-check
+
+      # Cổng chặn deploy: CRITICAL đã có bản vá thì dừng, không đẩy lên production.
+      # Cùng lý do với security-scan.yml, --ignore-unfixed để CI không đỏ vĩnh viễn
+      # vì một CVE mà thượng nguồn chưa vá.
+      - name: Cổng chặn — CRITICAL đã có bản vá
+        env:
+          IMAGE: ${{ steps.build.outputs.image }}
+          TOKEN: ${{ steps.regtoken.outputs.token }}
+        run: |
+          docker run --rm \
+            -v /tmp/trivy-cache:/root/.cache/trivy \
+            -e TRIVY_USERNAME=oauth2accesstoken \
+            -e TRIVY_PASSWORD="$TOKEN" \
+            ghcr.io/aquasecurity/trivy:0.68.2 image "$IMAGE" \
+            --scanners vuln \
+            --severity CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            --no-progress --skip-version-check
+
+      - name: Deploy lên swarm
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID || secrets.GCP_PROJECT_ID }}
+          ZONE: ${{ vars.GCP_ZONE || secrets.GCP_ZONE }}
+          IMAGE: ${{ steps.build.outputs.image }}
+        run: |
+          # --tunnel-through-iap: không cần mở port 22 ra Internet, quyền vào máy
+          # do IAM quyết định. deploy.sh chạy trên VM (xem govi-infra/ansible).
+          gcloud compute ssh govi-prod \
+            --project "$PROJECT" \
+            --zone "$ZONE" \
+            --tunnel-through-iap \
+            --quiet \
+            --command "sudo /opt/govi/deploy.sh backend ${IMAGE}"
+
+      - name: Kiểm tra service sống
+        run: |
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.API_DOMAIN || secrets.API_DOMAIN }}/" || true)
+            if [ "$code" = "200" ]; then
+              echo "backend trả 200 — deploy xong"
+              exit 0
+            fi
+            echo "lần $i: HTTP $code, đợi 6s…"
+            sleep 6
+          done
+          echo "backend không trả 200 sau 60s" >&2
+          exit 1

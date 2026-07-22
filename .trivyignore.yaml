@@ -1,0 +1,16 @@
+# Những phát hiện của Trivy mà ta CỐ Ý không sửa, kèm lý do.
+#
+# Nguyên tắc: chỉ bỏ qua khi việc "sửa" sẽ phá kiến trúc hoặc khi rủi ro đã được
+# bù bằng biện pháp khác — và phải viết ra biện pháp đó. Một file ignore không lý
+# do thì chỉ là cách làm cho bảng báo cáo đẹp lên, không làm hệ thống an toàn hơn.
+
+misconfigurations:
+  - id: AVD-GCP-0031
+    statement: >-
+      "Instance has a public IP allocated" — cố ý, không sửa được mà vẫn giữ được
+      sản phẩm. govi-prod là MỘT VM chạy nginx phục vụ trực tiếp Internet cho
+      api/portal/auth/obs; bỏ IP công cộng thì phải thêm load balancer + Cloud NAT,
+      trong khi dự án đang ở nhờ project dailymate-499908 vì billing đã chạm trần
+      quota project. Rủi ro được bù ở tầng khác: cổng 22 KHÔNG mở ra Internet (vào
+      máy bằng IAP tunnel, quyền do IAM quyết định), firewall chỉ mở 80/443, cổng
+      OTLP 4317/4318 của SigNoz cố ý không publish, và mọi dịch vụ đứng sau TLS.

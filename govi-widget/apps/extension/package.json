@@ -1,0 +1,6 @@
+{
+  "name": "@govi/extension",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Content script chèn form kê khai vào trang chi tiết thủ tục Cổng Dịch vụ công. Load thẳng thư mục này, không cần build."
+}

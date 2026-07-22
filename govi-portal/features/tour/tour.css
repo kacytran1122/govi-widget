@@ -1,0 +1,165 @@
+/*
+ * Khoác token thiết kế của portal lên driver.js.
+ *
+ * ⚠️ Màu ở đây PHẢI khớp `lib/theme.ts` — CSS không đọc được TS nên đành chép
+ * giá trị; đổi màu trong theme thì sửa cả file này. Đã cố ý giữ danh sách ngắn.
+ *   accent #3388FF · accentStrong #0057D0 · accentSoft #E9F1FA
+ *   ink #0D0D12 · inkBody #3D3D46 · inkMuted #74747D · border #E3E3E8
+ *
+ * driver.js đặt class `driver-popover` cho khung; `gv-tour` là class ta tự thêm
+ * trong `onPopoverRender` để nhắm chọn mà không sợ đụng bản gốc.
+ */
+
+.driver-popover.gv-tour-popover {
+  max-width: 420px;
+  padding: 22px 22px 18px;
+  border-radius: 14px; /* radius.card */
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(13, 13, 18, 0.18);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #0d0d12;
+  margin-bottom: 8px;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3d3d46;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-description p {
+  margin: 0 0 10px;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-description p:last-child {
+  margin-bottom: 0;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-description code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f4f4f6; /* sunken */
+  font-size: 13px;
+}
+
+/* Phần nhấn trong kịch bản (`em()` ở steps.ts) — tô chữ chứ không tô nền:
+   một đoạn ngắn mà có 3 mảng nền vàng thì đọc như tờ rơi quảng cáo. */
+.driver-popover.gv-tour-popover .gv-tour-em {
+  color: #0057d0;
+  font-weight: 600;
+}
+
+/* Mũi tên SVG (xem `arrow.ts`) — cao bằng cỡ chữ đang chạy và tụt nhẹ xuống cho
+   khớp đường chân chữ, giống hệt cách Ant Design đặt icon cạnh chữ trong nút. */
+.driver-popover.gv-tour-popover .gv-tour-arrow {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* ── Linh vật ─────────────────────────────────────────────────────────────── */
+
+.gv-tour__mascot {
+  display: block;
+  object-fit: contain;
+  /* Ảnh nền trong suốt nên không cần bo góc; thả bóng nhẹ dưới chân cho đỡ dán phẳng. */
+  filter: drop-shadow(0 6px 12px rgba(13, 13, 18, 0.14));
+}
+
+/* Bước trỏ vào giao diện: linh vật nhỏ, ló ra ở góc trên bên trái khung —
+   như đang đứng cạnh chỉ tay vào chỗ cần xem. `margin` âm để nó tràn ra
+   ngoài mép popover thay vì chiếm chỗ của chữ. */
+.driver-popover.gv-tour-popover:not(.gv-tour--hero) .gv-tour__mascot {
+  width: 78px;
+  height: 78px;
+  margin: -46px 0 -4px -14px;
+}
+
+/* Bước kể chuyện (không trỏ vào đâu, popover nằm giữa màn hình): linh vật to,
+   đứng giữa — đây là lúc nó đang nói chuyện với người xem. */
+.driver-popover.gv-tour-popover.gv-tour--hero {
+  max-width: 480px;
+  text-align: center;
+  padding-top: 12px;
+}
+
+.driver-popover.gv-tour-popover.gv-tour--hero .gv-tour__mascot {
+  width: 132px;
+  height: 132px;
+  margin: -10px auto 2px;
+}
+
+/* Chữ vẫn căn trái cho dễ đọc — chỉ tiêu đề và linh vật ở giữa. */
+.driver-popover.gv-tour-popover.gv-tour--hero .driver-popover-description {
+  text-align: left;
+}
+
+/* ── Chân popover ─────────────────────────────────────────────────────────── */
+
+.driver-popover.gv-tour-popover .driver-popover-footer {
+  margin-top: 18px;
+  gap: 8px;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-progress-text {
+  font-size: 12px;
+  color: #74747d;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-footer button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px; /* radius.chip */
+  border: 1px solid #e3e3e8;
+  background: #ffffff;
+  color: #3d3d46;
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-footer button:hover {
+  background: #f4f4f6;
+  color: #0d0d12;
+}
+
+/* Nút chính (Tiếp / Xong) — đúng dáng nút primary của antd trong portal. */
+.driver-popover.gv-tour-popover .driver-popover-next-btn {
+  border-color: #3388ff;
+  background: #3388ff;
+  color: #ffffff;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-next-btn:hover {
+  border-color: #0057d0;
+  background: #0057d0;
+  color: #ffffff;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-close-btn {
+  color: #a0a0a8;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-close-btn:hover {
+  color: #0d0d12;
+}
+
+.driver-popover.gv-tour-popover .driver-popover-arrow {
+  border-color: #ffffff;
+}
+
+/* Người bật "giảm chuyển động" trong hệ điều hành: bỏ hiệu ứng trượt của khung
+   sáng, giữ nguyên nội dung tour. */
+@media (prefers-reduced-motion: reduce) {
+  .driver-active .driver-overlay,
+  .driver-popover.gv-tour-popover {
+    transition: none !important;
+  }
+}

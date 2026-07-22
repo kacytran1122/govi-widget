@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govi — Storyboard UI thật</title>
+<meta name="color-scheme" content="light dark">
+</head>
+<body>
+<style>
+:root{
+  --page-bg:#f6f2ee;
+  --page-bg2:#efe8e1;
+  --ink:#2b241f;
+  --ink-dim:#8a7c70;
+  --frame-bg:#fbf9f7;
+  --frame-line:#e4dad0;
+  --chrome-bg:#ece3da;
+  --chrome-dot:#d8ccbf;
+  --step-num:#c9b8a8;
+  --code-bg:#efe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page-bg:#1b1613;
+    --page-bg2:#221c18;
+    --ink:#ece4dc;
+    --ink-dim:#a39486;
+    --frame-bg:#242019;
+    --frame-line:#3a3128;
+    --chrome-bg:#2c2620;
+    --chrome-dot:#463c32;
+    --step-num:#5c5044;
+    --code-bg:#2c2620;
+  }
+}
+:root[data-theme="dark"]{
+  --page-bg:#1b1613; --page-bg2:#221c18; --ink:#ece4dc; --ink-dim:#a39486;
+  --frame-bg:#242019; --frame-line:#3a3128; --chrome-bg:#2c2620; --chrome-dot:#463c32;
+  --step-num:#5c5044; --code-bg:#2c2620;
+}
+:root[data-theme="light"]{
+  --page-bg:#f6f2ee; --page-bg2:#efe8e1; --ink:#2b241f; --ink-dim:#8a7c70;
+  --frame-bg:#fbf9f7; --frame-line:#e4dad0; --chrome-bg:#ece3da; --chrome-dot:#d8ccbf;
+  --step-num:#c9b8a8; --code-bg:#efe6dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:linear-gradient(180deg,var(--page-bg),var(--page-bg2) 800px);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:900px;margin:0 auto;padding:56px 20px 90px}
+
+.masthead{margin-bottom:56px}
+.eyebrow{font:600 11.5px/1 inherit;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-dim);margin:0 0 12px}
+h1{font:700 30px/1.25 inherit;margin:0 0 12px;text-wrap:balance;letter-spacing:-.2px}
+.masthead p{font:400 15.5px/1.65 inherit;color:var(--ink-dim);max-width:62ch;margin:0}
+.masthead code{background:var(--code-bg);color:var(--ink);padding:1.5px 6px;border-radius:5px;font:500 13.5px/1 "SF Mono",Menlo,Consolas,monospace}
+
+.step{margin-bottom:64px}
+.step-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding-left:2px}
+.step-num{font:700 26px/1 "SF Mono",Menlo,Consolas,monospace;color:var(--step-num);flex:0 0 auto}
+.step-title{font:700 16px/1.3 inherit;margin:0}
+.step-desc{font:400 13.5px/1.6 inherit;color:var(--ink-dim);margin:4px 0 0;max-width:60ch}
+
+.frame{
+  border:1px solid var(--frame-line);border-radius:14px;overflow:hidden;
+  background:var(--frame-bg);
+  box-shadow:0 18px 40px -20px rgba(30,20,10,.28);
+}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--chrome-bg);border-bottom:1px solid var(--frame-line)}
+.chrome .dot{width:9px;height:9px;border-radius:50%;background:var(--chrome-dot)}
+.chrome .url{margin-left:10px;font:500 11.5px/1 "SF Mono",Menlo,Consolas,monospace;color:var(--ink-dim);
+  background:var(--frame-bg);border:1px solid var(--frame-line);border-radius:6px;padding:5px 10px;flex:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.portal{padding:26px 26px 30px;background:#fff;color:#333}
+.portal .crumb{font:400 12px/1 inherit;color:#8a8f96;margin:0 0 14px}
+.portal h2.ptitle{font:700 21px/1.35 inherit;color:#2b3138;margin:0 0 4px}
+.portal .meta{font:400 12.5px/1.5 inherit;color:#8a8f96;margin:0 0 16px}
+.portal .native-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;
+  background:#1c5aa8;color:#fff;border-radius:7px;font:600 13px/1 inherit;margin-right:10px}
+
+.footnote{margin-top:14px;font:400 12.5px/1.6 inherit;color:var(--ink-dim)}
+.footnote b{color:var(--ink);font-weight:600}
+
+@media(max-width:640px){h1{font-size:24px}.portal{padding:18px}}
+</style>
+
+<div class="wrap">
+  <div class="masthead">
+    <p class="eyebrow">Govi extension — 5 / 9 tính năng có giao diện</p>
+    <h1>Storyboard UI thật</h1>
+    <p>Đúng CSS &amp; HTML từng file JS sinh ra (không phải dựng lại) — chỉ dữ liệu mẫu và khung "cổng" xung quanh là dàn dựng để đặt đúng ngữ cảnh. Phần I là một lượt kê khai đầy đủ; phần II là 4 tính năng còn lại có giao diện riêng (gợi ý chủ động, giải thích pháp lý, radar, tìm kiếm thông minh). 4 tính năng không có board — telemetry, hồ sơ cá nhân hoá, nộp hồ sơ thật (biến thể nhỏ của form), service worker — chạy ngầm hoặc dùng lại UI đã có.</p>
+  </div>
+
+  <p class="eyebrow" style="margin:0 0 28px">Phần I — Kê khai có hướng dẫn</p>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">01</span>
+      <div><p class="step-title">Chèn nút ngay dưới tên thủ tục</p>
+      <p class="step-desc">Nhận diện cổng cũ/mới, chèn <code style="background:var(--code-bg);padding:1px 5px;border-radius:4px;font:500 12px monospace">#gv-launch</code> ngay dưới khối tiêu đề — không phải panel nổi, không rời trang.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal">
+        <p class="crumb">Trang chủ &rsaquo; Thủ tục hành chính &rsaquo; Công thương</p>
+        <h2 class="ptitle">Cấp Giấy phép sản xuất rượu công nghiệp</h2>
+        <p class="meta">Mã thủ tục: 2.001646 &nbsp;·&nbsp; Cơ quan thực hiện: Bộ Công Thương</p>
+        <a class="native-btn" href="#">Nộp trực tuyến</a>
+        <span id="gv-launch-slot"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">02</span>
+      <div><p class="step-title">Bấm nút → form mở ngay trên trang</p>
+      <p class="step-desc">Field data-driven theo <code style="background:var(--code-bg);padding:1px 5px;border-radius:4px;font:500 12px monospace">ma_thu_tuc</code>, lưới 2 cột, chưa soát gì — sạch, chưa có cảnh báo.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal" id="gv-mount-clean"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">03</span>
+      <div><p class="step-title">Soát lỗi 2 tầng, gộp một danh sách</p>
+      <p class="step-desc"><code style="background:var(--code-bg);padding:1px 5px;border-radius:4px;font:500 12px monospace">validate.js</code> (tất định, tức thì) + issue từ AI backend gộp chung, neo đúng ô — banner đầu form đếm khớp 1-1 với số dòng đỏ/vàng hiện trên trang. OCR đối chiếu giấy tờ: khớp (xanh), chỉ có trên giấy tờ (xanh dương), lệch giá trị (gộp thành cảnh báo tại ô, không vẽ khung riêng).</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal" id="gv-mount-errors"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">04</span>
+      <div><p class="step-title">Đã sửa hết — sẵn sàng nộp</p>
+      <p class="step-desc">Banner chuyển xanh, còn giữ lại lưu ý không chặn nộp. Nút "Nộp hồ sơ" ở dưới cùng gọi <code style="background:var(--code-bg);padding:1px 5px;border-radius:4px;font:500 12px monospace">/intake/submissions</code> — thao tác ghi thật, chỉ chạy khi bấm tay.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal" id="gv-mount-ok"></div>
+    </div>
+  </div>
+
+  <p class="eyebrow" style="margin:64px 0 28px">Phần II — 4 tính năng còn lại có giao diện riêng</p>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">05</span>
+      <div><p class="step-title">Gợi ý chủ động (insights.js)</p>
+      <p class="step-desc">Neo dưới một ô CỤ THỂ, màu khác hẳn cảnh báo lỗi (đỏ/vàng = "bạn sai rồi"; gợi ý này xuất hiện TRƯỚC KHI người dân kịp sai, nên tông màu ấm trung tính). Đóng được, tối đa 1 nudge/phiên.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal" id="gv-mount-nudge"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">06</span>
+      <div><p class="step-title">Giải thích trích dẫn pháp lý (legal-explain.js)</p>
+      <p class="step-desc">Bôi đen một trích dẫn (Nghị định/Thông tư/Luật…) ngay trong nội dung thủ tục trên cổng → nút nổi bám theo vùng bôi → bấm ra popover tóm tắt + điểm chính + nguồn. Độc lập hoàn toàn với form, chạy trên toàn trang.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/thu-tuc-hanh-chinh/2.001646</span></div>
+      <div class="portal" id="gv-mount-legal"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">07</span>
+      <div><p class="step-title">Govi Radar — "Việc của bạn" (radar.js)</p>
+      <p class="step-desc">Chèn đầu &lt;main&gt; trên MỌI trang cổng, không cần mở thủ tục nào trước — luật tự tìm người thay vì người tự tìm luật. Đối chiếu chạy ở server, extension chỉ nhận thẻ đã chưng cất. Tối đa 3 thẻ, bỏ qua được từng thẻ.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/</span></div>
+      <div class="portal" id="gv-mount-radar" style="background:#faf8f6"></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">08</span>
+      <div><p class="step-title">Tìm kiếm thông minh (search.js)</p>
+      <p class="step-desc">Chèn ngay dưới danh sách kết quả GỐC của cổng trên trang kết quả tìm kiếm — cá nhân hoá theo hồ sơ, hiểu ý định chứ không chỉ khớp chữ, luôn nói rõ lý do đẩy lên và có "căn cứ pháp lý" xem thêm được.</p></div>
+    </div>
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=mo+quan+cafe</span></div>
+      <div class="portal" id="gv-mount-search" style="background:#faf8f6"></div>
+    </div>
+  </div>
+
+  <p class="footnote">Toàn bộ CSS <code style="background:var(--code-bg);padding:1px 5px;border-radius:4px;font:500 12px monospace">.gv-*</code> và cấu trúc HTML sao chép nguyên văn từ <b>ui.js</b>, <b>insights.js</b>, <b>legal-explain.js</b>, <b>radar.js</b>, <b>search.js</b> hiện tại — chỉ nội dung mẫu (tên doanh nghiệp, số liệu, thẻ radar, kết quả tìm kiếm…) là dựng cho mục đích minh hoạ.</p>
+</div>
+
+<style>
+/* ===== Nguyên văn STYLES từ ui.js (accent #ce7a58 / #b25f3d) ===== */
+.gv-launch{display:inline-flex;align-items:center;gap:9px;margin-top:14px;margin-left:10px;
+  padding:11px 20px;border:0;border-radius:10px;cursor:pointer;
+  font:600 14.5px/1 inherit;color:#fff;
+  background:linear-gradient(135deg,#ce7a58,#b25f3d);
+  box-shadow:0 4px 14px rgba(178,95,61,.30)}
+.gv-launch .gv-ico{width:18px;height:18px}
+.gv-ico{width:18px;height:18px;flex:0 0 auto}
+
+.gv-card{--a:#ce7a58;box-sizing:border-box;margin:20px 0 0;background:#fff;
+  border:1px solid #ece3dd;border-radius:14px;
+  box-shadow:0 10px 30px rgba(60,40,30,.08);overflow:hidden;
+  font-family:inherit;color:#2b3138}
+.gv-card *{box-sizing:border-box}
+.gv-card .gv-head{position:relative;padding:20px 22px;
+  background:linear-gradient(135deg,#fbf4f0,#f7ece5);border-bottom:1px solid #f0e4dc}
+.gv-card .gv-head h2{margin:0;font:700 19px/1.3 inherit;color:#8a4b30}
+.gv-card .gv-head p{margin:7px 40px 0 0;font-size:13.5px;line-height:1.55;color:#7d6b61}
+.gv-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border:0;border-radius:8px;
+  background:rgba(138,75,48,.08);color:#8a4b30;font-size:19px;line-height:1;cursor:pointer;
+  display:grid;place-items:center}
+
+.gv-body{padding:20px 22px 6px}
+.gv-sec+.gv-sec{margin-top:20px}
+.gv-sec-title{display:flex;align-items:center;gap:9px;margin:0 0 14px;
+  font:700 12px/1 inherit;letter-spacing:.6px;text-transform:uppercase;color:#5f5149}
+.gv-sec-title::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--a)}
+
+.gv-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 16px}
+.gv-col-12{grid-column:1 / -1}
+.gv-field{display:flex;flex-direction:column}
+.gv-label{margin-bottom:7px;font:600 13px/1.3 inherit;color:#3b424a}
+.gv-col:not(.gv-col-12) .gv-label{min-height:36px}
+.gv-req{color:#d4553f;font-weight:700}
+
+.gv-control{width:100%;font:400 15px/1.4 inherit !important;color:#2b3138 !important;
+  background:#fff !important;border:1.5px solid #e2e6ea !important;border-radius:10px !important;
+  padding:11px 13px !important;height:auto !important;box-shadow:none !important;
+  -webkit-appearance:none;appearance:none;outline:none}
+.gv-control::placeholder{color:#aab2bb}
+.gv-textarea{min-height:70px;resize:vertical}
+
+.gv-select-wrap{position:relative}
+.gv-select{padding-right:40px !important;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7480%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-repeat:no-repeat !important;background-position:right 13px center !important}
+
+.gv-hint{margin-top:6px;font-size:12px;line-height:1.45;color:#8f857e}
+
+.gv-uploads{margin-top:6px;display:flex;flex-direction:column;gap:11px}
+.gv-up{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 15px;
+  border:1.5px dashed #e0d3ca;border-radius:11px;background:#fdfaf8}
+.gv-up.-has{border-style:solid;border-color:#cfe6d6;background:#f4fbf6}
+.gv-up .gv-ico{width:22px;height:22px;color:var(--a);flex:0 0 auto}
+.gv-up.-has .gv-uico{color:#27853b}
+.gv-uinfo{flex:1;min-width:0}
+.gv-uinfo .gv-label{margin:0 0 3px}
+.gv-tpl{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:600 12px/1.3 inherit;
+  color:var(--a);text-decoration:none}
+.gv-tpl svg{width:13px;height:13px;flex:0 0 auto}
+.gv-ubtn{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 16px;cursor:pointer;
+  white-space:nowrap;border:1.5px solid var(--a);border-radius:9px;background:#fff;color:var(--a);
+  font:600 13px/1 inherit}
+.gv-fname{display:none;align-items:center;gap:6px;color:#1f7a37;font:600 13px/1.3 inherit;
+  max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-fname svg{width:15px;height:15px;flex:0 0 auto}
+.gv-up.-has .gv-fname{display:inline-flex}
+.gv-up.-has .gv-ubtn{border-color:#cfe6d6;color:#27853b}
+
+.gv-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:12px 22px 0;padding:18px 0;border-top:1px solid #f0e6e0}
+.gv-submit{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border:0;border-radius:10px;
+  cursor:pointer;font:700 15px/1 inherit;color:#fff;background:linear-gradient(135deg,#ce7a58,#b25f3d);
+  white-space:nowrap;flex:0 0 auto;box-shadow:0 4px 14px rgba(178,95,61,.28)}
+.gv-ai-check{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1.5px solid #5a7a9a;border-radius:10px;
+  cursor:pointer;font:700 14.5px/1 inherit;color:#2f5a86;background:#eef4fb;white-space:nowrap;flex:0 0 auto}
+.gv-ai-check svg{width:17px;height:17px}
+.gv-note{font-size:13px;color:#8f857e;flex:1 1 auto;min-width:0}
+
+.gv-field.-err .gv-control{border-color:#d4553f !important;box-shadow:0 0 0 3.5px rgba(212,85,63,.13) !important}
+.gv-field.-warn .gv-control{border-color:#d69a3d !important;box-shadow:0 0 0 3.5px rgba(214,154,61,.13) !important}
+.gv-up.-err{border-color:#d4553f !important;background:#fdf4f2}
+.gv-up.-warn{border-color:#d69a3d !important;background:#fdf7ec}
+
+.gv-issue-list{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.gv-up .gv-issue-list{flex:0 0 100%}
+.gv-issue-row{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.45}
+.gv-issue-row svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px}
+.gv-issue-row.-error{color:#c23a26;font-weight:600}
+.gv-issue-row.-warning{color:#8a7148;font-weight:400}
+.gv-issue-row.-warning svg{opacity:.75}
+.gv-issue-msg{flex:1;min-width:0}
+.gv-issue-msg b{font-weight:700}
+
+.gv-summary{margin:0 22px 4px;padding:13px 15px;border-radius:11px;font-size:13.5px;line-height:1.5;
+  border:1px solid #f2cdc5;background:#fdf1ef;color:#a23824}
+.gv-summary.-ok{border-color:#cfe6d6;background:#eef8f0;color:#1f6b34}
+.gv-summary .gv-sum-head{display:flex;align-items:center;gap:8px;font-weight:700}
+.gv-summary .gv-sum-head svg{width:17px;height:17px;flex:0 0 auto}
+.gv-summary ul{margin:9px 0 0;padding:0 0 0 3px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.gv-summary li{display:flex;align-items:flex-start;gap:7px}
+.gv-summary li svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;opacity:.8}
+
+.gv-recommend{margin:0 22px 12px;padding:13px 15px;border-radius:11px;font-size:13.5px;line-height:1.55;
+  border:1px solid #cfe0f2;background:#eef4fb;color:#2f5a86}
+.gv-recommend .gv-rec-head{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.gv-recommend .gv-rec-head svg{width:17px;height:17px;flex:0 0 auto}
+.gv-recommend p{margin:0;white-space:pre-wrap}
+.gv-rec-field{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:9px 11px;border-radius:9px;
+  font-size:12.5px;line-height:1.5;border:1px solid #cfe0f2;background:#f6faff;color:#2f5a86}
+.gv-rec-field svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
+.gv-rec-field b{display:block;font-weight:600;margin-bottom:2px}
+.gv-up.-rec{border-color:#9ec5e8;background:#f6faff}
+
+.gv-extracted{display:flex;align-items:flex-start;gap:7px;margin-top:7px;padding:8px 11px;border-radius:9px;
+  font-size:12.5px;line-height:1.5;border:1px solid #dce8f4;background:#f7fafc;color:#4a5f73}
+.gv-extracted svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;opacity:.85}
+.gv-extracted b{font-weight:600;color:inherit}
+.gv-extracted.-match{border-color:#cfe6d6;background:#f3faf5;color:#2d6a42}
+.gv-extracted .gv-ex-hint{display:block;margin-top:3px;font-size:11.5px;opacity:.82}
+
+.gv-nudge{position:relative;margin-top:8px;padding:11px 13px;border-radius:9px;
+  font-size:12.5px;line-height:1.55;border:1px solid #ecd5ca;background:#fbf4f1;color:#7a4a34}
+.gv-nudge .gv-nudge-stat{display:block;font-weight:600;margin-bottom:3px;padding-right:20px}
+.gv-nudge .gv-eg{display:block;margin-top:6px;font-size:12px;opacity:.85}
+.gv-nudge .gv-warn{display:block;margin-top:7px;padding-top:7px;border-top:1px solid #ecd5ca;font-weight:500}
+.gv-nudge cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;opacity:.7}
+.gv-nudge .gv-close{position:absolute;top:7px;right:8px;width:20px;height:20px;padding:0;
+  border:0;background:none;cursor:pointer;color:inherit;opacity:.5;font-size:15px;line-height:20px}
+
+@media(max-width:640px){.gv-grid{grid-template-columns:1fr}.gv-col-12{grid-column:auto}}
+</style>
+
+<style>
+/* ===== Nguyên văn CSS từ legal-explain.js (namespace .gv-legal-*) ===== */
+.gv-legal-demo{position:relative}
+.gv-legal-anchor-inline{position:absolute;z-index:20;display:flex;flex-direction:column;align-items:flex-start}
+.gv-legal-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:0;
+  border-radius:8px;cursor:pointer;font:600 12px/1.2 inherit;color:#fff;white-space:nowrap;
+  background:linear-gradient(135deg,#ce7a58,#b25f3d);box-shadow:0 4px 14px rgba(178,95,61,.28)}
+.gv-legal-note{margin-top:6px;width:340px;max-width:calc(100vw - 60px);background:#fff;border:1px solid #e8ddd6;
+  border-radius:12px;box-shadow:0 10px 28px rgba(50,35,28,.14);color:#2b3138;position:relative}
+.gv-legal-note::before{content:"";position:absolute;top:-5px;left:18px;width:10px;height:10px;
+  background:#fbf4f0;border-left:1px solid #e8ddd6;border-top:1px solid #e8ddd6;transform:rotate(45deg)}
+.gv-legal-note .hd{display:flex;align-items:flex-start;gap:8px;padding:11px 12px 8px;
+  background:linear-gradient(135deg,#fbf4f0,#f7ece5);border-bottom:1px solid #f0e4dc;border-radius:12px 12px 0 0}
+.gv-legal-note .hd h3{margin:0;font:700 13px/1.35 inherit;color:#8a4b30;flex:1}
+.gv-legal-note .x{border:0;background:rgba(138,75,48,.1);color:#8a4b30;width:26px;height:26px;
+  border-radius:7px;cursor:pointer;font-size:16px;line-height:1;flex:0 0 auto}
+.gv-legal-note .bd{padding:11px 12px 12px;font-size:13px;line-height:1.55}
+.gv-legal-note .bd p{margin:0 0 8px}
+.gv-legal-note ul{margin:0 0 8px;padding-left:16px}
+.gv-legal-note li{margin:3px 0}
+.gv-legal-note .src{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.gv-legal-note .src a{color:#b25f3d;font-weight:600;text-decoration:none;font-size:12.5px}
+.gv-legal-note .meta{margin-top:6px;padding:7px 9px;border-radius:7px;background:#fdf6f2;
+  border:1px solid #f0e0d6;color:#7d6b61;font-size:12px;line-height:1.45}
+.gv-legal-mark{background:#fde3d3}
+
+/* ===== Nguyên văn CSS từ radar.js (namespace #gv-radar) ===== */
+#gv-radar{margin:0;font-family:inherit}
+#gv-radar .gvr-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+#gv-radar .gvr-title{font-size:17px;font-weight:700;color:#2b2b2b}
+#gv-radar .gvr-sub{font-size:13px;color:#6b6b6b}
+#gv-radar .gvr-card{border:1px solid #e8ded8;border-left:4px solid #ce7a58;border-radius:10px;
+  background:#fff;padding:14px 16px;margin-bottom:10px}
+#gv-radar .gvr-chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;
+  border-radius:999px;margin-bottom:8px}
+#gv-radar .gvr-name{font-size:15px;font-weight:700;color:#2b2b2b;margin:0 0 6px}
+#gv-radar .gvr-why{margin:8px 0;padding:8px 12px;background:#fbf7f5;border-radius:8px}
+#gv-radar .gvr-why-label{font-size:12px;color:#6b6b6b;margin-bottom:4px}
+#gv-radar .gvr-why ul{margin:0;padding-left:18px}
+#gv-radar .gvr-why li{font-size:13px;color:#3c3c3c;line-height:1.7}
+#gv-radar .gvr-detail{font-size:13.5px;color:#4a4a4a;line-height:1.65;margin:6px 0}
+#gv-radar .gvr-cite{font-size:12.5px;color:#6b6b6b;margin-top:6px}
+#gv-radar .gvr-cite a{color:#ce7a58}
+#gv-radar .gvr-actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+#gv-radar .gvr-btn{background:#ce7a58;color:#fff;border:0;border-radius:8px;padding:8px 16px;
+  font-size:14px;font-weight:600;cursor:pointer}
+#gv-radar .gvr-skip{background:none;border:0;color:#7a7a7a;font-size:13px;cursor:pointer;text-decoration:underline}
+#gv-radar .gvr-foot{font-size:12px;color:#8a8a8a;line-height:1.6;margin-top:10px;
+  padding-top:10px;border-top:1px dashed #e8ded8}
+
+/* ===== Nguyên văn CSS từ search.js (namespace #gv-smart-search) ===== */
+#gv-smart-search{--a:#ce7a58;box-sizing:border-box;margin:0;background:#fff;
+  border:1px solid #ece3dd;border-radius:14px;overflow:hidden;color:#2b3138;
+  box-shadow:0 10px 30px rgba(60,40,30,.08);font-family:inherit}
+#gv-smart-search *{box-sizing:border-box}
+#gv-smart-search .gv-ss-head{padding:16px 20px;background:linear-gradient(135deg,#fbf4f0,#f7ece5);border-bottom:1px solid #f0e4dc}
+#gv-smart-search .gv-ss-brand{display:flex;align-items:center;gap:10px}
+#gv-smart-search .gv-ss-logo{width:30px;height:30px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(135deg,#ce7a58,#b25f3d);box-shadow:0 3px 10px rgba(178,95,61,.3)}
+#gv-smart-search .gv-ss-logo svg{width:17px;height:17px}
+#gv-smart-search .gv-ss-brand h2{margin:0;font:700 17px/1.25 inherit;color:#8a4b30}
+#gv-smart-search .gv-ss-brand small{display:block;font:500 12.5px/1.4 inherit;color:#9c8578;margin-top:1px}
+#gv-smart-search .gv-ss-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:#7d6b61}
+#gv-smart-search .gv-ss-note b{color:#8a4b30}
+#gv-smart-search .gv-ss-profile{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:10px 20px;background:#fdfaf8;border-bottom:1px solid #f0e6e0;font-size:12.5px;color:#6b5d54}
+#gv-smart-search .gv-ss-profile .gv-ss-plabel{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#5f5149}
+#gv-smart-search .gv-ss-profile .gv-ss-plabel svg{width:14px;height:14px;color:var(--a)}
+#gv-smart-search .gv-ss-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:20px;
+  background:#f5ebe4;color:#8a4b30;font-weight:600;font-size:12px}
+#gv-smart-search .gv-ss-chip .gv-ss-cdot{width:6px;height:6px;border-radius:50%;background:var(--a)}
+#gv-smart-search .gv-ss-pname{color:#3b424a;font-weight:700}
+#gv-smart-search .gv-ss-profile .gv-ss-phint{opacity:.7}
+#gv-smart-search .gv-ss-body{padding:8px 12px 14px}
+#gv-smart-search .gv-ss-item{display:flex;gap:13px;padding:13px 12px;border-radius:11px;text-decoration:none;color:inherit}
+#gv-smart-search .gv-ss-item+.gv-ss-item{border-top:1px solid #f4ece7}
+#gv-smart-search .gv-ss-rank{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font:700 13px/1 inherit;color:#a8968b;background:#f3ece7;margin-top:2px}
+#gv-smart-search .gv-ss-main{flex:1;min-width:0}
+#gv-smart-search .gv-ss-name{font:600 15px/1.35 inherit;color:#243b53;display:flex;align-items:center;gap:8px}
+#gv-smart-search .gv-ss-name .gv-ss-go{width:16px;height:16px;flex:0 0 auto;opacity:0;color:var(--a)}
+#gv-smart-search .gv-ss-meta{margin-top:4px;font-size:12px;color:#8a8079;display:flex;flex-wrap:wrap;gap:4px 10px}
+#gv-smart-search .gv-ss-reason{margin-top:7px;display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.5;color:#6b5d54}
+#gv-smart-search .gv-ss-reason svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:var(--a)}
+#gv-smart-search .gv-ss-tag{display:inline-block;font:600 10.5px/1 inherit;letter-spacing:.3px;text-transform:uppercase;
+  padding:4px 8px;border-radius:20px;white-space:nowrap;flex:0 0 auto;align-self:flex-start;margin-top:2px}
+#gv-smart-search .gv-ss-tag.-profile{background:#f7e9e2;color:#a1512e}
+#gv-smart-search .gv-ss-tag.-intent{background:#efe6f7;color:#6b3fa0}
+#gv-smart-search .gv-ss-tag.-keyword{background:#e9f0f7;color:#33628f}
+#gv-smart-search .gv-ss-extra{margin-top:9px;padding-top:9px;border-top:1px dashed #f0e4dc}
+#gv-smart-search .gv-ss-extra summary{cursor:pointer;font:600 12px/1.5 inherit;color:#8a4b30;list-style:none}
+#gv-smart-search .gv-ss-extra summary::-webkit-details-marker{display:none}
+#gv-smart-search .gv-ss-extra summary::before{content:"▸ ";font-size:11px}
+#gv-smart-search .gv-ss-extra[open] summary::before{content:"▾ "}
+#gv-smart-search .gv-ss-extra p{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:#6b6058;white-space:pre-wrap}
+#gv-smart-search .gv-ss-cites{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+#gv-smart-search .gv-ss-cites li{font-size:12px;line-height:1.5;color:#6b6058}
+#gv-smart-search .gv-ss-cites a{color:#8a4b30;text-decoration:none}
+#gv-smart-search .gv-ss-foot{padding:11px 20px;border-top:1px solid #f4ece7;font-size:11.5px;color:#a89c93;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gv-smart-search .gv-ss-foot .gv-ss-src{margin-left:auto}
+.gv-native-results{border:1px solid #e4dcd4;border-radius:10px;padding:12px 14px;margin-bottom:16px;background:#fbfaf9}
+.gv-native-results .nr-title{font:600 12.5px/1 inherit;color:#8a8079;text-transform:uppercase;letter-spacing:.4px;margin:0 0 8px}
+.gv-native-results .nr-item{font:400 13.5px/1.6 inherit;color:#3b424a;padding:4px 0}
+</style>
+
+<script>
+const ICON_FORM='<svg class="gv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v3.5a1 1 0 0 0 1 1h3.5"/><path d="M17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l5 5v11.5A1.5 1.5 0 0 1 17.5 21Z"/><path d="M8.5 12.5h7M8.5 16h7M8.5 9h2.5"/></svg>';
+const ICON_UPLOAD='<svg class="gv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>';
+const ICON_DOWNLOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19.5h14"/></svg>';
+const ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>';
+const ICON_ALERT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+const ICON_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+
+document.getElementById("gv-launch-slot").innerHTML =
+  '<button id="gv-launch" class="gv-launch" type="button">' + ICON_FORM + '<span>Kê khai &amp; nộp trực tuyến với Govi</span></button>';
+
+function head(title, intro){
+  return '<div class="gv-head"><button class="gv-close" type="button">×</button>'
+    + '<h2>Kê khai hồ sơ — ' + title + '</h2><p>' + intro + '</p></div>';
+}
+function actions(){
+  return '<div class="gv-actions">'
+    + '<button class="gv-ai-check" type="button">' + ICON_INFO + '<span>Kiểm tra bằng AI</span></button>'
+    + '<button class="gv-submit" type="button">' + ICON_FORM + 'Nộp hồ sơ</button>'
+    + '<span class="gv-note">Bản thử nghiệm — không gửi tới cơ quan nhà nước.</span></div>';
+}
+
+const introText = "Điền đúng thông tin doanh nghiệp và cơ sở sản xuất. Govi soát lỗi ngay khi bạn gõ, không cần chờ nộp mới biết sai.";
+
+// ===== Bước 2: form sạch, chưa soát =====
+document.getElementById("gv-mount-clean").innerHTML =
+  '<div class="gv-card">'
+  + head("Cấp Giấy phép sản xuất rượu công nghiệp", introText)
+  + '<form class="gv-body">'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin người nộp hồ sơ</div><div class="gv-grid">'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Họ và tên người đại diện <span class="gv-req">*</span></label><input class="gv-control" placeholder="Nguyễn Văn A"></div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Số điện thoại <span class="gv-req">*</span></label><input class="gv-control" placeholder="09xxxxxxxx"></div></div>'
+  + '</div></div>'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin cơ sở sản xuất</div><div class="gv-grid">'
+  + '<div class="gv-col gv-col-12"><div class="gv-field"><label class="gv-label">Tên doanh nghiệp <span class="gv-req">*</span></label><input class="gv-control" placeholder="Công ty TNHH..."></div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Mã số thuế <span class="gv-req">*</span></label><input class="gv-control" placeholder="0312345678"></div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Công suất thiết kế (lít/năm) <span class="gv-req">*</span></label><input class="gv-control" type="number" min="0" placeholder="0"></div></div>'
+  + '</div></div>'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thành phần hồ sơ</div><div class="gv-uploads">'
+  + '<div class="gv-up"><span class="gv-uico">' + ICON_UPLOAD + '</span><div class="gv-uinfo"><div class="gv-label">Giấy chứng nhận đăng ký doanh nghiệp <span class="gv-req">*</span></div>'
+  + '<a class="gv-tpl" href="#">' + ICON_DOWNLOAD + 'Tải mẫu</a></div>'
+  + '<span class="gv-fname">' + ICON_CHECK + '<span>—</span></span><label class="gv-ubtn">Chọn tệp</label></div>'
+  + '</div></div>'
+  + actions()
+  + '</form></div>';
+
+// ===== Bước 3: đã soát — lỗi + cảnh báo + OCR gộp =====
+document.getElementById("gv-mount-errors").innerHTML =
+  '<div class="gv-card">'
+  + head("Cấp Giấy phép sản xuất rượu công nghiệp", introText)
+  + '<form class="gv-body">'
+  + '<div class="gv-summary"><div class="gv-sum-head">' + ICON_ALERT + '<span>Còn 2 chỗ cần sửa trước khi nộp, 1 lưu ý.</span></div></div>'
+
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin người nộp hồ sơ</div><div class="gv-grid">'
+  + '<div class="gv-col"><div class="gv-field -warn"><label class="gv-label">Họ và tên người đại diện <span class="gv-req">*</span></label><input class="gv-control" value="Nguyễn Văn B">'
+  + '<div class="gv-issue-list -warning"><div class="gv-issue-row -warning">' + ICON_ALERT + '<span class="gv-issue-msg">Sai — trên giấy tờ ghi <b>Nguyễn Văn A</b>, bạn đang điền <b>Nguyễn Văn B</b>.</span></div></div>'
+  + '</div></div>'
+  + '<div class="gv-col"><div class="gv-field -err"><label class="gv-label">Số điện thoại <span class="gv-req">*</span></label><input class="gv-control" value="09123456">'
+  + '<div class="gv-issue-list -error"><div class="gv-issue-row -error">' + ICON_ALERT + '<span class="gv-issue-msg">Số điện thoại không đúng định dạng Việt Nam.</span></div></div>'
+  + '</div></div>'
+  + '</div></div>'
+
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin cơ sở sản xuất</div><div class="gv-grid">'
+  + '<div class="gv-col gv-col-12"><div class="gv-field"><label class="gv-label">Tên doanh nghiệp <span class="gv-req">*</span></label><input class="gv-control" value="Công ty TNHH ABC">'
+  + '<div class="gv-extracted -match">' + ICON_CHECK + '<span><b>Đúng</b> — Tên doanh nghiệp khớp giấy tờ (Giấy chứng nhận ĐKDN): Công ty TNHH ABC</span></div>'
+  + '</div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Mã số thuế <span class="gv-req">*</span></label><input class="gv-control" placeholder="">'
+  + '<div class="gv-extracted">' + ICON_INFO + '<span>Trên giấy tờ (Giấy chứng nhận ĐKDN): <b>0312345678</b><span class="gv-ex-hint">Bạn chưa điền — có thể lấy từ giấy tờ.</span></span></div>'
+  + '</div></div>'
+  + '<div class="gv-col"><div class="gv-field -err"><label class="gv-label">Công suất thiết kế (lít/năm) <span class="gv-req">*</span></label><input class="gv-control" type="number" min="0" value="-500">'
+  + '<div class="gv-issue-list -error"><div class="gv-issue-row -error">' + ICON_ALERT + '<span class="gv-issue-msg">"Công suất thiết kế (lít/năm)" không được là số âm.</span></div></div>'
+  + '</div></div>'
+  + '</div></div>'
+
+  + '<div class="gv-sec"><div class="gv-sec-title">Thành phần hồ sơ</div><div class="gv-uploads">'
+  + '<div class="gv-up -has"><span class="gv-uico">' + ICON_UPLOAD + '</span><div class="gv-uinfo"><div class="gv-label">Giấy chứng nhận đăng ký doanh nghiệp <span class="gv-req">*</span></div>'
+  + '<a class="gv-tpl" href="#">' + ICON_DOWNLOAD + 'Tải mẫu</a></div>'
+  + '<span class="gv-fname">' + ICON_CHECK + '<span>dkdn-scan.pdf</span></span><label class="gv-ubtn">Đổi tệp</label></div>'
+  + '<div class="gv-up -rec"><span class="gv-uico">' + ICON_UPLOAD + '</span><div class="gv-uinfo"><div class="gv-label">Bản thuyết minh điều kiện sản xuất <span class="gv-req">*</span></div></div>'
+  + '<span class="gv-fname">' + ICON_CHECK + '<span>thuyet-minh.pdf</span></span><label class="gv-ubtn">Đổi tệp</label>'
+  + '<div class="gv-rec-field">' + ICON_INFO + '<div><b>Govi gợi ý</b><span>Bản thuyết minh chưa nêu rõ hệ thống xử lý nước thải — cán bộ hay yêu cầu bổ sung mục này, nên thêm trước khi nộp.</span></div></div>'
+  + '</div>'
+  + '</div></div>'
+
+  + actions()
+  + '</form></div>';
+
+// ===== Bước 4: sẵn sàng nộp =====
+document.getElementById("gv-mount-ok").innerHTML =
+  '<div class="gv-card">'
+  + head("Cấp Giấy phép sản xuất rượu công nghiệp", introText)
+  + '<form class="gv-body">'
+  + '<div class="gv-summary -ok"><div class="gv-sum-head">' + ICON_CHECK + '<span>Không còn lỗi chặn nộp — còn 1 lưu ý.</span></div></div>'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin người nộp hồ sơ</div><div class="gv-grid">'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Họ và tên người đại diện <span class="gv-req">*</span></label><input class="gv-control" value="Nguyễn Văn A"></div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Số điện thoại <span class="gv-req">*</span></label><input class="gv-control" value="0912345678"></div></div>'
+  + '</div></div>'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin cơ sở sản xuất</div><div class="gv-grid">'
+  + '<div class="gv-col gv-col-12"><div class="gv-field"><label class="gv-label">Tên doanh nghiệp <span class="gv-req">*</span></label><input class="gv-control" value="Công ty TNHH ABC">'
+  + '<div class="gv-extracted -match">' + ICON_CHECK + '<span><b>Đúng</b> — Tên doanh nghiệp khớp giấy tờ (Giấy chứng nhận ĐKDN): Công ty TNHH ABC</span></div>'
+  + '</div></div>'
+  + '<div class="gv-col"><div class="gv-field"><label class="gv-label">Mã số thuế <span class="gv-req">*</span></label><input class="gv-control" value="0312345678"></div></div>'
+  + '<div class="gv-col"><div class="gv-field -warn"><label class="gv-label">Công suất thiết kế (lít/năm) <span class="gv-req">*</span></label><input class="gv-control" type="number" min="0" value="50000">'
+  + '<div class="gv-issue-list -warning"><div class="gv-issue-row -warning">' + ICON_ALERT + '<span class="gv-issue-msg">Chưa tải lên "Báo cáo đánh giá tác động môi trường" — không chặn nộp nhưng cán bộ có thể yêu cầu bổ sung.</span></div></div>'
+  + '</div></div>'
+  + '</div></div>'
+  + actions()
+  + '</form></div>';
+
+// ===== Bước 5: gợi ý chủ động (insights.js) — neo dưới 1 ô, đóng được =====
+document.getElementById("gv-mount-nudge").innerHTML =
+  '<div class="gv-card" style="margin:0">'
+  + head("Cấp Giấy phép sản xuất rượu công nghiệp", introText)
+  + '<form class="gv-body">'
+  + '<div class="gv-sec"><div class="gv-sec-title">Thông tin cơ sở sản xuất</div><div class="gv-grid">'
+  + '<div class="gv-col gv-col-12"><div class="gv-field">'
+  + '<label class="gv-label">Danh mục sản phẩm rượu dự kiến sản xuất <span class="gv-req">*</span></label>'
+  + '<textarea class="gv-control gv-textarea" placeholder="VD: Rượu vang nho 12%, rượu trắng 29%..."></textarea>'
+  + '<div class="gv-nudge">'
+  + '<button type="button" class="gv-close" aria-label="Đóng gợi ý">×</button>'
+  + '<span class="gv-nudge-stat">68% hồ sơ cùng loại bị trả lại vì thiếu độ cồn từng loại rượu</span>'
+  + '<span>Ghi kèm nồng độ cồn (%) cho mỗi loại sản phẩm — cán bộ thẩm định dùng số này để xếp vào nhóm rượu tương ứng.</span>'
+  + '<span class="gv-eg">Hay gặp: “Rượu vang nho 12%” · “Rượu trắng chưng cất 29%”</span>'
+  + '<cite>Theo mẫu Phụ lục kèm Nghị định 17/2020/NĐ-CP</cite>'
+  + '</div>'
+  + '</div></div>'
+  + '</div></div>'
+  + '</form></div>';
+
+// ===== Bước 6: giải thích trích dẫn pháp lý (legal-explain.js) =====
+document.getElementById("gv-mount-legal").innerHTML =
+  '<p class="crumb">Nội dung thủ tục (trích)</p>'
+  + '<h2 class="ptitle" style="font-size:16px">Điều kiện cấp phép</h2>'
+  + '<p style="font:400 14px/1.75 inherit;color:#3b424a;max-width:64ch">'
+  + 'Cơ sở sản xuất rượu công nghiệp phải có dây chuyền máy móc thiết bị đáp ứng quy mô '
+  + 'dự kiến, đảm bảo an toàn thực phẩm theo <span class="gv-legal-mark">Nghị định 17/2020/NĐ-CP</span>, '
+  + 'và có cán bộ kỹ thuật đủ trình độ chuyên môn theo quy định.</p>'
+  + '<div class="gv-legal-demo" style="min-height:340px">'
+  + '<div class="gv-legal-anchor-inline" style="left:238px;top:36px">'
+  + '<div class="gv-legal-note">'
+  + '<div class="hd"><h3>Nghị định 17/2020/NĐ-CP</h3><button type="button" class="x">×</button></div>'
+  + '<div class="bd">'
+  + '<p>Sửa đổi, bổ sung một số điều của các nghị định liên quan đến điều kiện đầu tư kinh doanh thuộc lĩnh vực quản lý nhà nước của Bộ Công Thương — trong đó có điều kiện sản xuất rượu công nghiệp.</p>'
+  + '<ul><li>Cơ sở phải có dây chuyền máy móc, thiết bị phù hợp quy mô sản xuất đăng ký.</li>'
+  + '<li>Đáp ứng quy định về an toàn thực phẩm theo Luật An toàn thực phẩm.</li>'
+  + '<li>Có cán bộ kỹ thuật trình độ trung cấp trở lên về hoá học hoặc thực phẩm.</li></ul>'
+  + '<div class="src"><strong>Nguồn:</strong><a href="#">vanban.chinhphu.vn — Nghị định 17/2020/NĐ-CP</a></div>'
+  + '<div class="meta">Govi tóm tắt từ văn bản gốc — kiểm tra lại điều khoản cụ thể trước khi áp dụng.</div>'
+  + '</div></div></div></div>';
+
+// ===== Bước 7: Govi Radar — "Việc của bạn" (radar.js) =====
+(function () {
+  const chip = (bg, fg, label) => '<span class="gvr-chip" style="background:' + bg + ';color:' + fg + '">' + label + '</span>';
+  document.getElementById("gv-mount-radar").innerHTML =
+    '<div id="gv-radar">'
+    + '<div class="gvr-head"><span class="gvr-title">Việc của bạn</span><span class="gvr-sub">Govi nhắc trước khi bạn phải đi tìm</span></div>'
+
+    + '<div class="gvr-card">'
+    + chip('#fdecea', '#b3261e', 'Rất gấp')
+    + '<p class="gvr-name">⏰ Gia hạn Giấy phép sản xuất rượu công nghiệp</p>'
+    + '<div class="gvr-detail">Còn 12 ngày</div>'
+    + '<div class="gvr-why"><div class="gvr-why-label">Vì sao bạn thấy thẻ này:</div><ul>'
+    + '<li>Giấy phép hiện tại của cơ sở bạn hết hạn 30/07/2026.</li>'
+    + '<li>Hồ sơ gia hạn cần nộp trước hạn ít nhất 30 ngày.</li></ul></div>'
+    + '<div class="gvr-cite">Căn cứ: <a href="#">Nghị định 17/2020/NĐ-CP, Điều 20</a></div>'
+    + '<div class="gvr-actions"><button class="gvr-btn" type="button">Kê khai với Govi</button>'
+    + '<button class="gvr-skip" type="button">Bỏ qua thẻ này</button></div>'
+    + '<div class="gvr-foot">Govi đối chiếu dựa trên hồ sơ của bạn tại cơ sở dữ liệu quốc gia. Quyết định cuối cùng thuộc cơ quan có thẩm quyền.</div>'
+    + '</div>'
+
+    + '<div class="gvr-card">'
+    + chip('#fff4e5', '#a15c07', 'Sắp đến hạn')
+    + '<p class="gvr-name">📌 Báo cáo định kỳ sản lượng rượu sản xuất</p>'
+    + '<div class="gvr-detail">Còn 25 ngày</div>'
+    + '<div class="gvr-cite">Căn cứ: <a href="#">Thông tư 15/2020/TT-BCT, Điều 8</a></div>'
+    + '<div class="gvr-actions"><button class="gvr-btn" type="button">Kê khai với Govi</button>'
+    + '<button class="gvr-skip" type="button">Bỏ qua thẻ này</button></div>'
+    + '</div>'
+
+    + '<div class="gvr-card">'
+    + chip('#eaf5ee', '#1e7c46', 'Quyền lợi')
+    + '<p class="gvr-name">🎯 Ưu đãi thuế cho cơ sở sản xuất tại khu công nghiệp</p>'
+    + '<div class="gvr-why"><div class="gvr-why-label">Vì sao bạn thấy thẻ này:</div><ul>'
+    + '<li>Cơ sở của bạn đăng ký địa chỉ trong khu công nghiệp thuộc diện ưu đãi.</li></ul></div>'
+    + '<div class="gvr-actions"><button class="gvr-btn" type="button">Kê khai với Govi</button>'
+    + '<button class="gvr-skip" type="button">Bỏ qua thẻ này</button></div>'
+    + '</div>'
+    + '</div>';
+})();
+
+// ===== Bước 8: Tìm kiếm thông minh (search.js) =====
+(function () {
+  const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>';
+  const ICON_BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.5.5 1 1.2 1 2.5h6c0-1.3.5-2 1-2.5A6 6 0 0 0 12 3Z"/></svg>';
+  const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>';
+
+  document.getElementById("gv-mount-search").innerHTML =
+    '<div class="gv-native-results"><div class="nr-title">Kết quả từ cổng (3)</div>'
+    + '<div class="nr-item">Đăng ký hộ kinh doanh cá thể</div>'
+    + '<div class="nr-item">Đăng ký thành lập doanh nghiệp tư nhân</div>'
+    + '<div class="nr-item">Cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm</div></div>'
+    + '<div id="gv-smart-search">'
+    + '<div class="gv-ss-head"><div class="gv-ss-brand">'
+    + '<span class="gv-ss-logo">' + ICON_SEARCH + '</span>'
+    + '<div><h2>Kết quả thông minh từ Govi</h2><small>Hiểu ý bạn và hồ sơ của bạn — không chỉ khớp chữ như tìm kiếm thường</small></div>'
+    + '</div><p class="gv-ss-note">Cổng trả về <b>3</b> kết quả — Govi lọc &amp; xếp lại còn <b>2</b> đáng chú ý. Bạn đang tìm hiểu thủ tục để mở quán cà phê.</p></div>'
+    + '<div class="gv-ss-profile"><span class="gv-ss-plabel">' + ICON_USER + 'Cá nhân hoá theo</span>'
+    + '<b class="gv-ss-pname">Nguyễn Văn A</b>'
+    + '<span class="gv-ss-chip"><span class="gv-ss-cdot"></span>Hồ Chí Minh</span>'
+    + '<span class="gv-ss-phint">— Govi tự xếp kết quả phù hợp với bạn.</span></div>'
+    + '<div class="gv-ss-body">'
+    + '<div class="gv-ss-item"><span class="gv-ss-rank">1</span><span class="gv-ss-main">'
+    + '<a class="gv-ss-name" href="#">Đăng ký hộ kinh doanh<span class="gv-ss-go">' + ICON_ARROW + '</span></a>'
+    + '<span class="gv-ss-meta"><span>Uỷ ban nhân dân cấp xã</span><span>Thành lập hộ kinh doanh</span><span>Cấp xã</span></span>'
+    + '<span class="gv-ss-reason">' + ICON_BULB + '<span>Bạn muốn mở cơ sở kinh doanh (quán, cửa hàng) → thủ tục đầu tiên là đăng ký hộ kinh doanh.</span></span>'
+    + '<details class="gv-ss-extra"><summary>Căn cứ pháp lý (1) và hướng dẫn</summary>'
+    + '<p>Nộp hồ sơ tại UBND cấp xã nơi đặt địa điểm kinh doanh, kèm giấy tờ tuỳ thân và hợp đồng thuê mặt bằng (nếu có).</p>'
+    + '<ul class="gv-ss-cites"><li><a href="#">Nghị định 01/2021/NĐ-CP, Điều 87</a></li></ul></details>'
+    + '</span><span class="gv-ss-tag -intent">Hiểu ý bạn</span></div>'
+
+    + '<div class="gv-ss-item"><span class="gv-ss-rank">2</span><span class="gv-ss-main">'
+    + '<a class="gv-ss-name" href="#">Cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm<span class="gv-ss-go">' + ICON_ARROW + '</span></a>'
+    + '<span class="gv-ss-meta"><span>Ban Quản lý ATTP</span><span>An toàn thực phẩm</span></span>'
+    + '<span class="gv-ss-reason">' + ICON_BULB + '<span>Quán cà phê thuộc diện phải có giấy chứng nhận này trước khi mở bán.</span></span>'
+    + '</span><span class="gv-ss-tag -keyword">Khớp từ khoá</span></div>'
+    + '</div>'
+    + '<div class="gv-ss-foot"><span>Bấm một thủ tục để xem chi tiết và kê khai cùng Govi.</span>'
+    + '<span class="gv-ss-src">Nguồn: Govi smart search</span></div>'
+    + '</div>';
+})();
+</script>
+
+</body>
+</html>

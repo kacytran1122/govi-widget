@@ -1,0 +1,14 @@
+# Những gì KHÔNG upload lên Cloud Build. Không có file này gcloud lấy .gitignore
+# làm chuẩn — mà .gitignore không loại .git/, context sẽ phình vô ích.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache

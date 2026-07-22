@@ -1,0 +1,342 @@
+/*
+ * Hình vẽ minh hoạ cho trang Giới thiệu sản phẩm.
+ *
+ * Cùng lý do với `app/dang-nhap/login.module.css`: mấy hình này cần media query
+ * (rail nằm ngang trên máy rộng, xếp dọc trên máy hẹp) và pseudo-element —
+ * không viết được bằng `style` inline như phần còn lại của portal.
+ *
+ * KHÔNG hardcode màu: mọi giá trị đọc từ biến `--gv-*` do `diagrams.tsx` gán từ
+ * `lib/theme.ts`, giữ theme.ts là nguồn màu duy nhất.
+ */
+
+.frame {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gv-ink-body);
+}
+
+/* ─── Khối chung: một "ô" trong sơ đồ ─────────────────────────────────────── */
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-control);
+}
+
+/* Ô mờ hơn — thứ KHÔNG thuộc Govi (cổng, hệ chuyên ngành). Nét đứt nói đúng
+   điều muốn nói: ta không sở hữu, không sửa được, chỉ đứng cạnh. */
+.nodeGhost {
+  background: var(--gv-sunken);
+  border-style: dashed;
+}
+
+.nodeAccent {
+  background: var(--gv-accent-soft);
+  border-color: var(--gv-accent-muted);
+}
+
+.nodeTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gv-ink);
+}
+
+.nodeHint {
+  font-size: 12px;
+  color: var(--gv-ink-muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50px;
+  background: var(--gv-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── Rail: chuỗi ô nối bằng mũi tên ──────────────────────────────────────── */
+
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.rail .node {
+  flex: 1 1 150px;
+}
+
+.arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  color: var(--gv-ink-faint);
+}
+
+@media (max-width: 720px) {
+  .rail {
+    flex-direction: column;
+  }
+
+  .arrow {
+    align-self: flex-start;
+    margin-left: 18px;
+    transform: rotate(90deg);
+  }
+}
+
+/* ─── Vòng lặp tác động: rail + đường quay lại ở dưới ─────────────────────── */
+
+.loopBack {
+  position: relative;
+  height: 18px;
+  margin: 0 14px;
+  border: 1px dashed var(--gv-border);
+  border-top: none;
+  border-radius: 0 0 var(--gv-radius-control) var(--gv-radius-control);
+}
+
+.loopTip {
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  color: var(--gv-ink-faint);
+}
+
+.loopLabel {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  padding: 0 10px;
+  background: var(--gv-surface);
+  font-size: 12px;
+  color: var(--gv-ink-muted);
+  white-space: nowrap;
+}
+
+/* ─── Chuỗi dọc: dùng cho sơ đồ kiến trúc ─────────────────────────────────── */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Đoạn nối giữa hai ô: một vạch dọc, chữ chú thích nằm bên phải vạch. */
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 21px;
+  color: var(--gv-ink-faint);
+}
+
+.linkLine {
+  width: 2px;
+  height: 26px;
+  flex-shrink: 0;
+  background: var(--gv-border);
+}
+
+.linkLabel {
+  font-size: 12px;
+  color: var(--gv-ink-muted);
+}
+
+/* ─── Ảnh giả lập trình duyệt ─────────────────────────────────────────────── */
+
+.browser {
+  overflow: hidden;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-card);
+  box-shadow: 0 10px 30px rgba(13, 13, 18, 0.07);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--gv-sunken);
+  border-bottom: 1px solid var(--gv-border);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gv-border);
+}
+
+.url {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 10px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 50px;
+  font-size: 12px;
+  color: var(--gv-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 18px;
+}
+
+/* Vệt xám thay cho nội dung gốc của cổng — cố ý KHÔNG vẽ chữ thật: hình này nói
+   về chỗ Govi chèn vào, không phải về nội dung trang cổng. */
+.skeleton {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--gv-sunken);
+}
+
+.portalTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--gv-ink);
+}
+
+/* Vùng do Govi chèn — viền đứt màu accent để phân biệt ngay với phần của cổng. */
+.injected {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--gv-accent-muted);
+  border-radius: var(--gv-radius-control);
+  background: linear-gradient(180deg, var(--gv-accent-soft) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.injectedTag {
+  position: absolute;
+  top: -9px;
+  right: 12px;
+  padding: 1px 8px;
+  border-radius: 50px;
+  background: var(--gv-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.govBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: var(--gv-radius-chip);
+  background: var(--gv-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-control);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  color: var(--gv-ink-muted);
+}
+
+.fieldBox {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-chip);
+  font-size: 12px;
+  color: var(--gv-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fieldBoxBad {
+  border-color: var(--gv-danger);
+  background: var(--gv-danger-soft);
+}
+
+/* Cảnh báo neo NGAY DƯỚI ô gây lỗi — đúng cách extension vẽ thật. */
+.issue {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--gv-danger);
+}
+
+.issueFix {
+  color: var(--gv-ink-muted);
+}
+
+/* ─── Phễu ba tầng ────────────────────────────────────────────────────────── */
+
+.funnel {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.funnelCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--gv-ink-muted);
+}

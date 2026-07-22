@@ -1,0 +1,55 @@
+# Stack "portal": Next.js quản trị. Tách khỏi stack govi để deploy độc lập —
+# đẩy portal không đụng gì tới backend đang phục vụ extension.
+#
+# Deploy: /opt/govi/deploy.sh portal <image>
+version: "3.8"
+
+services:
+  portal:
+    image: ${PORTAL_IMAGE}
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+
+      # Địa chỉ backend — khai Ở ĐÂY chứ KHÔNG để trong /opt/govi/portal.env.
+      #
+      # Vì sao: đặt trong .env đã thử và KHÔNG ăn — server Next vẫn gọi vào
+      # localhost:8000 (default trong lib/env.ts) rồi ECONNREFUSED, dù file .env
+      # mount đúng và có đúng dòng đó. Biến môi trường thật của container thì luôn
+      # có mặt trong process.env, không phụ thuộc Next nạp .env kiểu gì, và cũng là
+      # thứ DUY NHẤT `proxy.ts` đọc được (edge runtime không nạp .env).
+      #
+      # `backend` là tên service trong stack.yml, phân giải qua overlay govi-net —
+      # gọi nội bộ, không vòng ra nginx/Internet. Đây là địa chỉ cố định của hạ
+      # tầng, không phải bí mật, nên để trong stack file là đúng chỗ.
+      GOVI_API_URL: "http://backend:8000/api/v1"
+    volumes:
+      - /opt/govi/portal.env:/app/.env:ro
+    networks:
+      - govi-net
+    # Trần log 5×20MB = 100MB — xem chú thích dài ở stack.yml (service backend)
+    # về việc vì sao khai ở service spec chứ không chỉ ở /etc/docker/daemon.json.
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+      update_config:
+        order: start-first
+        failure_action: rollback
+        delay: 5s
+      rollback_config:
+        order: start-first
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2G
+
+networks:
+  govi-net:
+    external: true

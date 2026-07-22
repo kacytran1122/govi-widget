@@ -1,0 +1,21 @@
+# Postgres cho dev. Chạy: docker compose up -d db
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: govi-db
+    environment:
+      POSTGRES_USER: govi
+      POSTGRES_PASSWORD: govi
+      POSTGRES_DB: govi
+    ports:
+      - "5432:5432"
+    volumes:
+      - govi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U govi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  govi_pgdata:

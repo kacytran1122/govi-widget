@@ -1,0 +1,982 @@
+[
+  {
+    "phrase": "Đăng ký biến động về quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất do thay đổi thông tin về người được cấp Giấy chứng nhận",
+    "folded": "dang ky bien dong ve quyen su dung dat, quyen so huu tai san gan lien voi dat do thay doi thong tin ve nguoi duoc cap giay chung nhan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký thuế lần đầu, đăng ký thay đổi thông tin đăng ký thuế đối với người nộp thuế là hộ gia đình, cá nhân",
+    "folded": "dang ky thue lan dau, dang ky thay doi thong tin dang ky thue doi voi nguoi nop thue la ho gia dinh, ca nhan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Thu tiền nộp phạt xử lý vi phạm hành chính trong lĩnh vực giao thông đường bộ qua thiết bị ghi hình",
+    "folded": "thu tien nop phat xu ly vi pham hanh chinh trong linh vuc giao thong duong bo qua thiet bi ghi hinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ dưới 6 tuổi",
+    "folded": "lien thong dang ky khai sinh, dang ky thuong tru, cap the bao hiem y te cho tre duoi 6 tuoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Thủ tục làm con dấu thu nhỏ, dấu nổi, dấu xi và cấp Giấy chứng nhận đã đăng ký mẫu con dấu",
+    "folded": "thu tuc lam con dau thu nho, dau noi, dau xi va cap giay chung nhan da dang ky mau con dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký dự thi tốt nghiệp trung học phổ thông quốc gia và xét tuyển đại học, cao đẳng",
+    "folded": "dang ky du thi tot nghiep trung hoc pho thong quoc gia va xet tuyen dai hoc, cao dang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Tích hợp tính giảm trừ mức đóng trong gia hạn thẻ bảo hiểm y tế theo hộ gia đình",
+    "folded": "tich hop tinh giam tru muc dong trong gia han the bao hiem y te theo ho gia dinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Liên thông đăng ký khai tử, xóa đăng ký thường trú, trợ cấp mai táng phí",
+    "folded": "lien thong dang ky khai tu, xoa dang ky thuong tru, tro cap mai tang phi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Xác nhận số Chứng minh nhân dân khi đã được cấp thẻ Căn cước công dân",
+    "folded": "xac nhan so chung minh nhan dan khi da duoc cap the can cuoc cong dan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Thủ tục làm con dấu mới và cấp Giấy chứng nhận đã đăng ký mẫu dấu",
+    "folded": "thu tuc lam con dau moi va cap giay chung nhan da dang ky mau dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký tạm trú (làm tạm trú khi thuê trọ, đi làm, đi học xa nhà)",
+    "folded": "dang ky tam tru (lam tam tru khi thue tro, di lam, di hoc xa nha)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Xác nhận số Chứng minh nhân dân 09 số, số định danh cá nhân",
+    "folded": "xac nhan so chung minh nhan dan 09 so, so dinh danh ca nhan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Báo với công an khi có khách đến ở lại (thông báo lưu trú)",
+    "folded": "bao voi cong an khi co khach den o lai (thong bao luu tru)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký khai tử (làm giấy chứng tử) cho người thân vừa mất",
+    "folded": "dang ky khai tu (lam giay chung tu) cho nguoi than vua mat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xác nhận số chứng minh thư cũ với căn cước là một người",
+    "folded": "xac nhan so chung minh thu cu voi can cuoc la mot nguoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký kết hôn với người nước ngoài tại UBND cấp huyện",
+    "folded": "dang ky ket hon voi nguoi nuoc ngoai tai ubnd cap huyen",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Xin Giấy xác nhận số CMND 9 số cũ (thủ tục ĐÃ BÃI BỎ)",
+    "folded": "xin giay xac nhan so cmnd 9 so cu (thu tuc da bai bo)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp, cấp lại, sửa đổi, bổ sung hộ chiếu phổ thông",
+    "folded": "cap, cap lai, sua doi, bo sung ho chieu pho thong",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Khai báo tạm vắng (báo vắng mặt khỏi nơi cư trú)",
+    "folded": "khai bao tam vang (bao vang mat khoi noi cu tru)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp điện mới từ lưới điện hạ áp (220/380V)",
+    "folded": "cap dien moi tu luoi dien ha ap (220/380v)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xin giấy xác nhận số chứng minh nhân dân",
+    "folded": "xin giay xac nhan so chung minh nhan dan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm khai sinh và bảo hiểm y tế cho trẻ",
+    "folded": "lam khai sinh va bao hiem y te cho tre",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Thay đổi chủ thể hợp đồng mua bán điện",
+    "folded": "thay doi chu the hop dong mua ban dien",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký hộ khẩu thường trú (nhập khẩu)",
+    "folded": "dang ky ho khau thuong tru (nhap khau)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký, cấp biển số mô tô, xe gắn máy",
+    "folded": "dang ky, cap bien so mo to, xe gan may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cập nhật thông tin người đứng tên đất",
+    "folded": "cap nhat thong tin nguoi dung ten dat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Giải quyết hưởng trợ cấp thất nghiệp",
+    "folded": "giai quyet huong tro cap that nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "chuyển tên người đứng hợp đồng điện",
+    "folded": "chuyen ten nguoi dung hop dong dien",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy xác nhận 2 số CMND và căn cước",
+    "folded": "giay xac nhan 2 so cmnd va can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp lại, đổi thẻ căn cước công dân",
+    "folded": "cap lai, doi the can cuoc cong dan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giảm trừ bảo hiểm y tế hộ gia đình",
+    "folded": "giam tru bao hiem y te ho gia dinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai sinh nhập hộ khẩu bhyt cho bé",
+    "folded": "khai sinh nhap ho khau bhyt cho be",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Làm biển số và giấy đăng ký xe máy",
+    "folded": "lam bien so va giay dang ky xe may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký kết hôn (làm giấy kết hôn)",
+    "folded": "dang ky ket hon (lam giay ket hon)",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký tạm trú cho người thuê trọ",
+    "folded": "dang ky tam tru cho nguoi thue tro",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp lại hoặc cấp đổi thẻ căn cước",
+    "folded": "cap lai hoac cap doi the can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp đổi, cấp lại giấy phép lái xe",
+    "folded": "cap doi, cap lai giay phep lai xe",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "người thân mất cần làm thủ tục gì",
+    "folded": "nguoi than mat can lam thu tuc gi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "sai tên trên giấy chứng nhận đất",
+    "folded": "sai ten tren giay chung nhan dat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "báo khách ở qua đêm với công an",
+    "folded": "bao khach o qua dem voi cong an",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thường trú ở nhà chồng",
+    "folded": "dang ky thuong tru o nha chong",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp lại thẻ căn cước công dân",
+    "folded": "cap lai the can cuoc cong dan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "kết hôn có yếu tố nước ngoài",
+    "folded": "ket hon co yeu to nuoc ngoai",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "phạt giao thông qua hình ảnh",
+    "folded": "phat giao thong qua hinh anh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi thẻ căn cước khi đủ tuổi",
+    "folded": "doi the can cuoc khi du tuoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "chuyển lên thành phố đi làm",
+    "folded": "chuyen len thanh pho di lam",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp giấy chứng nhận mẫu dấu",
+    "folded": "cap giay chung nhan mau dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "nộp tiền vi phạm giao thông",
+    "folded": "nop tien vi pham giao thong",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thủ tục cho trẻ dưới 6 tuổi",
+    "folded": "thu tuc cho tre duoi 6 tuoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký nguyện vọng đại học",
+    "folded": "dang ky nguyen vong dai hoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thường trú nhà thuê",
+    "folded": "dang ky thuong tru nha thue",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký trợ cấp thất nghiệp",
+    "folded": "dang ky tro cap that nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai báo tạm trú cho khách",
+    "folded": "khai bao tam tru cho khach",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "phiếu lý lịch tư pháp số 1",
+    "folded": "phieu ly lich tu phap so 1",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thủ tục khi người thân mất",
+    "folded": "thu tuc khi nguoi than mat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký mã số thuế cá nhân",
+    "folded": "dang ky ma so thue ca nhan",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "chứng minh chỗ ở hợp pháp",
+    "folded": "chung minh cho o hop phap",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "Cấp phiếu lý lịch tư pháp",
+    "folded": "cap phieu ly lich tu phap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "nhập khẩu về nhà chồng/vợ",
+    "folded": "nhap khau ve nha chong/vo",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xin giấy xác nhận CMND cũ",
+    "folded": "xin giay xac nhan cmnd cu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xin phiếu lý lịch tư pháp",
+    "folded": "xin phieu ly lich tu phap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký biến động đất đai",
+    "folded": "dang ky bien dong dat dai",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký khai sinh cho con",
+    "folded": "dang ky khai sinh cho con",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thi thpt quốc gia",
+    "folded": "dang ky thi thpt quoc gia",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "báo vắng mặt với công an",
+    "folded": "bao vang mat voi cong an",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "gia hạn bhyt hộ gia đình",
+    "folded": "gia han bhyt ho gia dinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai báo tạm vắng online",
+    "folded": "khai bao tam vang online",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm giấy đăng ký kết hôn",
+    "folded": "lam giay dang ky ket hon",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi thông tin mã số thuế",
+    "folded": "doi thong tin ma so thue",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cập nhật thông tin thuế",
+    "folded": "cap nhat thong tin thue",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy chứng nhận kết hôn",
+    "folded": "giay chung nhan ket hon",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy xác nhận cmnd 9 số",
+    "folded": "giay xac nhan cmnd 9 so",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "hồ sơ hưởng thất nghiệp",
+    "folded": "ho so huong that nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm lại căn cước bị mất",
+    "folded": "lam lai can cuoc bi mat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm trợ cấp thất nghiệp",
+    "folded": "lam tro cap that nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thông báo lưu trú vneid",
+    "folded": "thong bao luu tru vneid",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai tử cho người thân",
+    "folded": "khai tu cho nguoi than",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "mẫu dc02 xác nhận cmnd",
+    "folded": "mau dc02 xac nhan cmnd",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thay chủ hợp đồng điện",
+    "folded": "thay chu hop dong dien",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký kết hôn online",
+    "folded": "dang ky ket hon online",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thi tốt nghiệp",
+    "folded": "dang ky thi tot nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký tạm trú online",
+    "folded": "dang ky tam tru online",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký xe máy mới mua",
+    "folded": "dang ky xe may moi mua",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "hợp đồng mua bán điện",
+    "folded": "hop dong mua ban dien",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "nhận tiền thất nghiệp",
+    "folded": "nhan tien that nghiep",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "sang tên đồng hồ điện",
+    "folded": "sang ten dong ho dien",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi tên hợp đồng điện",
+    "folded": "doi ten hop dong dien",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp lại thẻ căn cước",
+    "folded": "cap lai the can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Cấp đổi thẻ căn cước",
+    "folded": "cap doi the can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "liên thông khai sinh",
+    "folded": "lien thong khai sinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "mất giấy phép lái xe",
+    "folded": "mat giay phep lai xe",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xin cấp điện nhà mới",
+    "folded": "xin cap dien nha moi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thuế lần đầu",
+    "folded": "dang ky thue lan dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi giấy phép lái xe",
+    "folded": "doi giay phep lai xe",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "báo khách ở qua đêm",
+    "folded": "bao khach o qua dem",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp lý lịch tư pháp",
+    "folded": "cap ly lich tu phap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai tử xóa hộ khẩu",
+    "folded": "khai tu xoa ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm con dấu thu nhỏ",
+    "folded": "lam con dau thu nho",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm lý lịch tư pháp",
+    "folded": "lam ly lich tu phap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "trợ cấp thất nghiệp",
+    "folded": "tro cap that nghiep",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "xác nhận số cmnd cũ",
+    "folded": "xac nhan so cmnd cu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi thông tin sổ đỏ",
+    "folded": "doi thong tin so do",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy xác nhận CC04",
+    "folded": "giay xac nhan cc04",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "hộ khẩu thường trú",
+    "folded": "ho khau thuong tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai báo khách trọ",
+    "folded": "khai bao khach tro",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "kéo điện sinh hoạt",
+    "folded": "keo dien sinh hoat",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "liên thông khai tử",
+    "folded": "lien thong khai tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm biển số xe máy",
+    "folded": "lam bien so xe may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm giấy khai sinh",
+    "folded": "lam giay khai sinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "phiếu đề nghị DC02",
+    "folded": "phieu de nghi dc02",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xác nhận CMND 9 số",
+    "folded": "xac nhan cmnd 9 so",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký thường trú",
+    "folded": "dang ky thuong tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký xe gắn máy",
+    "folded": "dang ky xe gan may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký xe lần đầu",
+    "folded": "dang ky xe lan dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "biển số định danh",
+    "folded": "bien so dinh danh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "chứng minh thư cũ",
+    "folded": "chung minh thu cu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "căn cước công dân",
+    "folded": "can cuoc cong dan",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "cấp biển số mô tô",
+    "folded": "cap bien so mo to",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Khai báo tạm vắng",
+    "folded": "khai bao tam vang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khách ngủ lại nhà",
+    "folded": "khach ngu lai nha",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm giấy chứng tử",
+    "folded": "lam giay chung tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Thông báo lưu trú",
+    "folded": "thong bao luu tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "trích lục khai tử",
+    "folded": "trich luc khai tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xin giấy tạm vắng",
+    "folded": "xin giay tam vang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "xét tuyển đại học",
+    "folded": "xet tuyen dai hoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đóng bhyt theo hộ",
+    "folded": "dong bhyt theo ho",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký khai sinh",
+    "folded": "dang ky khai sinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "căn cước bị hỏng",
+    "folded": "can cuoc bi hong",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp lại bằng lái",
+    "folded": "cap lai bang lai",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp lại căn cước",
+    "folded": "cap lai can cuoc",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "cấp lại hộ chiếu",
+    "folded": "cap lai ho chieu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp đổi căn cước",
+    "folded": "cap doi can cuoc",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "gia hạn thẻ bhyt",
+    "folded": "gia han the bhyt",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy phép lái xe",
+    "folded": "giay phep lai xe",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "khai báo lưu trú",
+    "folded": "khai bao luu tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm giấy khai tử",
+    "folded": "lam giay khai tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm giấy kết hôn",
+    "folded": "lam giay ket hon",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm lại căn cước",
+    "folded": "lam lai can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "trợ cấp mai táng",
+    "folded": "tro cap mai tang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "tạm trú tạm vắng",
+    "folded": "tam tru tam vang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đóng phạt camera",
+    "folded": "dong phat camera",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi thẻ căn cước",
+    "folded": "doi the can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "bấm biển xe máy",
+    "folded": "bam bien xe may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "giấy đăng ký xe",
+    "folded": "giay dang ky xe",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai sinh em bé",
+    "folded": "khai sinh em be",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm con dấu mới",
+    "folded": "lam con dau moi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm lại con dấu",
+    "folded": "lam lai con dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "lý lịch tư pháp",
+    "folded": "ly lich tu phap",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "sang tên xe máy",
+    "folded": "sang ten xe may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thủ tục kết hôn",
+    "folded": "thu tuc ket hon",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký dấu nổi",
+    "folded": "dang ky dau noi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký hộ khẩu",
+    "folded": "dang ky ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký khai tử",
+    "folded": "dang ky khai tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký kết hôn",
+    "folded": "dang ky ket hon",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký lưu trú",
+    "folded": "dang ky luu tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký mẫu dấu",
+    "folded": "dang ky mau dau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "Đăng ký tạm trú",
+    "folded": "dang ky tam tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi bằng lái xe",
+    "folded": "doi bang lai xe",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "chuyển hộ khẩu",
+    "folded": "chuyen ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp điện hạ áp",
+    "folded": "cap dien ha ap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "em bé mới sinh",
+    "folded": "em be moi sinh",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm sổ hộ khẩu",
+    "folded": "lam so ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm sổ tạm trú",
+    "folded": "lam so tam tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "nộp phạt nguội",
+    "folded": "nop phat nguoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "tạm vắng vneid",
+    "folded": "tam vang vneid",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký xe máy",
+    "folded": "dang ky xe may",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cưới hợp pháp",
+    "folded": "cuoi hop phap",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "hộ kinh doanh",
+    "folded": "ho kinh doanh",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "khai tạm vắng",
+    "folded": "khai tam vang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký nơi ở",
+    "folded": "dang ky noi o",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "báo tạm vắng",
+    "folded": "bao tam vang",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp lại cccd",
+    "folded": "cap lai cccd",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "cấp điện mới",
+    "folded": "cap dien moi",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "làm hộ chiếu",
+    "folded": "lam ho chieu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm lại cccd",
+    "folded": "lam lai cccd",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "lắp điện mới",
+    "folded": "lap dien moi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "mất căn cước",
+    "folded": "mat can cuoc",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "mới thuê trọ",
+    "folded": "moi thue tro",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "nhập hộ khẩu",
+    "folded": "nhap ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "thẻ căn cước",
+    "folded": "the can cuoc",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "đăng ký cưới",
+    "folded": "dang ky cuoi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đăng ký thuế",
+    "folded": "dang ky thue",
+    "source": "curated_domain_phrase"
+  },
+  {
+    "phrase": "đổi hộ chiếu",
+    "folded": "doi ho chieu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm dấu nổi",
+    "folded": "lam dau noi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm hôn thú",
+    "folded": "lam hon thu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm hộ khẩu",
+    "folded": "lam ho khau",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm tạm trú",
+    "folded": "lam tam tru",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm dấu xi",
+    "folded": "lam dau xi",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm CC04",
+    "folded": "lam cc04",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "mất cccd",
+    "folded": "mat cccd",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "passport",
+    "folded": "passport",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "đổi cccd",
+    "folded": "doi cccd",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "khai tử",
+    "folded": "khai tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "làm kt3",
+    "folded": "lam kt3",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "báo tử",
+    "folded": "bao tu",
+    "source": "procedure_alias"
+  },
+  {
+    "phrase": "ở trọ",
+    "folded": "o tro",
+    "source": "procedure_alias"
+  }
+]

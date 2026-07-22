@@ -1,0 +1,1101 @@
+[
+  {
+    "procedure_id": "TTHC_001",
+    "official_title": "Xác nhận số Chứng minh nhân dân khi đã được cấp thẻ Căn cước công dân",
+    "citizen_title": "Xin Giấy xác nhận số CMND 9 số cũ (thủ tục ĐÃ BÃI BỎ)",
+    "domain": "căn cước",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "2.001178",
+      "1.000466"
+    ],
+    "catalogue_status": "superseded",
+    "lifecycle_state": "abolished",
+    "procedure_status": "superseded",
+    "coverage": "detailed",
+    "suggestion_eligible": false,
+    "action_mode": "explain_and_redirect",
+    "aliases": [
+      "Xác nhận số Chứng minh nhân dân khi đã được cấp thẻ Căn cước công dân",
+      "xác nhận số cmnd cũ",
+      "giấy xác nhận cmnd 9 số",
+      "chứng minh thư cũ",
+      "xin giấy xác nhận số chứng minh nhân dân",
+      "mẫu dc02 xác nhận cmnd",
+      "Xác nhận số Chứng minh nhân dân 09 số, số định danh cá nhân",
+      "xin giấy xác nhận CMND cũ",
+      "xác nhận số chứng minh thư cũ với căn cước là một người",
+      "giấy xác nhận 2 số CMND và căn cước",
+      "giấy xác nhận CC04",
+      "làm CC04",
+      "phiếu đề nghị DC02",
+      "xác nhận CMND 9 số",
+      "Xin Giấy xác nhận số CMND 9 số cũ (thủ tục ĐÃ BÃI BỎ)"
+    ],
+    "aliases_folded": [
+      "xac nhan so chung minh nhan dan khi da duoc cap the can cuoc cong dan",
+      "xac nhan so cmnd cu",
+      "giay xac nhan cmnd 9 so",
+      "chung minh thu cu",
+      "xin giay xac nhan so chung minh nhan dan",
+      "mau dc02 xac nhan cmnd",
+      "xac nhan so chung minh nhan dan 09 so, so dinh danh ca nhan",
+      "xin giay xac nhan cmnd cu",
+      "xac nhan so chung minh thu cu voi can cuoc la mot nguoi",
+      "giay xac nhan 2 so cmnd va can cuoc",
+      "giay xac nhan cc04",
+      "lam cc04",
+      "phieu de nghi dc02",
+      "xac nhan cmnd 9 so",
+      "xin giay xac nhan so cmnd 9 so cu (thu tuc da bai bo)"
+    ],
+    "summary_plain_vi": "Thủ tục xin Giấy xác nhận số Chứng minh nhân dân 09 số (để chứng minh số CMND cũ và số định danh cá nhân trên thẻ căn cước là của cùng một người) ĐÃ BỊ BÃI BỎ. Căn cứ bãi bỏ là Nghị định 58/2026/NĐ-CP (ban hành 13/02/2026, hiệu lực 15/03/2026); việc bãi bỏ được công bố tại Quyết định 1523/QĐ-BCA-C06 ngày 26/3/2026 của Bộ Công an, Mục II 'Danh mục thủ tục hành chính bị hủy bỏ, bãi bỏ' (mã 1.000466 cấp trung ương và 2.001178 cấp tỉnh). Người dân KHÔNG cần và KHÔNG thể nộp hồ sơ này nữa. Thông tin liên kết số CMND 09 số cũ với số định danh cá nhân đã được lưu trong Cơ sở dữ liệu quốc gia về dân cư; khi giao dịch với giấy tờ cũ còn ghi số CMND, cơ quan/tổ chức tự khai thác dữ liệu này, không được yêu cầu công dân cung cấp giấy xác nhận riêng.",
+    "authority_name": "Không còn cơ quan tiếp nhận — thủ tục đã bãi bỏ (trước đây: cơ quan quản lý căn cước — Phòng Cảnh sát QLHC về TTXH Công an cấp tỉnh)",
+    "variants": [],
+    "catalogue_note_vi": "BÃI BỎ bởi Nghị định 58/2026/NĐ-CP (công bố tại QĐ 1523/QĐ-BCA-C06, mục II — mã 2.001178 cấp tỉnh, 1.000466 cấp trung ương). Vẫn thuộc danh mục gốc 2022 nhưng không còn tiếp nhận hồ sơ; GOVI chỉ giải thích cơ chế thay thế.",
+    "retrieval_text": "Xác nhận số Chứng minh nhân dân khi đã được cấp thẻ Căn cước công dân\nXin Giấy xác nhận số CMND 9 số cũ (thủ tục ĐÃ BÃI BỎ)\ncăn cước\nXác nhận số Chứng minh nhân dân khi đã được cấp thẻ Căn cước công dân; xác nhận số cmnd cũ; giấy xác nhận cmnd 9 số; chứng minh thư cũ; xin giấy xác nhận số chứng minh nhân dân; mẫu dc02 xác nhận cmnd; Xác nhận số Chứng minh nhân dân 09 số, số định danh cá nhân; xin giấy xác nhận CMND cũ; xác nhận số chứng minh thư cũ với căn cước là một người; giấy xác nhận 2 số CMND và căn cước; giấy xác nhận CC04; làm CC04; phiếu đề nghị DC02; xác nhận CMND 9 số; Xin Giấy xác nhận số CMND 9 số cũ (thủ tục ĐÃ BÃI BỎ)\nThủ tục xin Giấy xác nhận số Chứng minh nhân dân 09 số (để chứng minh số CMND cũ và số định danh cá nhân trên thẻ căn cước là của cùng một người) ĐÃ BỊ BÃI BỎ. Căn cứ bãi bỏ là Nghị định 58/2026/NĐ-CP (ban hành 13/02/2026, hiệu lực 15/03/2026); việc bãi bỏ được công bố tại Quyết định 1523/QĐ-BCA-C06 ngày 26/3/2026 của Bộ Công an, Mục II 'Danh mục thủ tục hành chính bị hủy bỏ, bãi bỏ' (mã 1.000466 cấp trung ương và 2.001178 cấp tỉnh). Người dân KHÔNG cần và KHÔNG thể nộp hồ sơ này nữa. Thông tin liên kết số CMND 09 số cũ với số định danh cá nhân đã được lưu trong Cơ sở dữ liệu quốc gia về dân cư; khi giao dịch với giấy tờ cũ còn ghi số CMND, cơ quan/tổ chức tự khai thác dữ liệu này, không được yêu cầu công dân cung cấp giấy xác nhận riêng."
+  },
+  {
+    "procedure_id": "TTHC_002",
+    "official_title": "Cấp lại, đổi thẻ căn cước công dân",
+    "citizen_title": "Cấp lại hoặc cấp đổi thẻ căn cước",
+    "domain": "căn cước",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "2.001194",
+      "2.001195"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "detailed",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Cấp lại, đổi thẻ căn cước công dân",
+      "mất căn cước",
+      "mất cccd",
+      "làm lại căn cước",
+      "làm lại cccd",
+      "cấp lại cccd",
+      "đổi thẻ căn cước",
+      "đổi cccd",
+      "căn cước bị hỏng",
+      "Cấp lại thẻ căn cước",
+      "Cấp đổi thẻ căn cước",
+      "làm lại căn cước bị mất",
+      "đổi thẻ căn cước khi đủ tuổi",
+      "cấp lại thẻ căn cước công dân",
+      "Cấp lại hoặc cấp đổi thẻ căn cước"
+    ],
+    "aliases_folded": [
+      "cap lai, doi the can cuoc cong dan",
+      "mat can cuoc",
+      "mat cccd",
+      "lam lai can cuoc",
+      "lam lai cccd",
+      "cap lai cccd",
+      "doi the can cuoc",
+      "doi cccd",
+      "can cuoc bi hong",
+      "cap lai the can cuoc",
+      "cap doi the can cuoc",
+      "lam lai can cuoc bi mat",
+      "doi the can cuoc khi du tuoi",
+      "cap lai the can cuoc cong dan",
+      "cap lai hoac cap doi the can cuoc"
+    ],
+    "summary_plain_vi": "Thủ tục này dùng khi thẻ căn cước bị mất hoặc hư hỏng (cấp lại), hoặc khi bạn cần đổi thẻ vì đến tuổi cấp đổi, thay đổi/cải chính thông tin, thay đổi nhân dạng, sai sót trên thẻ... (cấp đổi). Cấp lại do mất/hư hỏng làm được trực tuyến toàn trình vì cơ quan dùng lại ảnh khuôn mặt, vân tay, mống mắt đã thu lần gần nhất. Cấp đổi thì kênh trực tuyến để kiểm tra dữ liệu và đặt lịch, còn người từ đủ 06 tuổi vẫn phải đến cơ quan quản lý căn cước để thu nhận sinh trắc học; trẻ dưới 06 tuổi không thu sinh trắc học. Kết quả nhận trong 07 ngày làm việc.",
+    "authority_name": "Cơ quan quản lý căn cước Công an cấp tỉnh (Phòng Cảnh sát quản lý hành chính về trật tự xã hội)",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Cấp lại thẻ căn cước",
+        "citizen_label_vi": "Mất hoặc hư hỏng thẻ, cần làm lại",
+        "service_code": "2.001194",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26093"
+      },
+      {
+        "variant_id": "V02",
+        "title_vi": "Cấp đổi thẻ căn cước",
+        "citizen_label_vi": "Đổi thẻ căn cước",
+        "service_code": "2.001195",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26094"
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Cấp lại, đổi thẻ căn cước công dân\nCấp lại hoặc cấp đổi thẻ căn cước\ncăn cước\nCấp lại, đổi thẻ căn cước công dân; mất căn cước; mất cccd; làm lại căn cước; làm lại cccd; cấp lại cccd; đổi thẻ căn cước; đổi cccd; căn cước bị hỏng; Cấp lại thẻ căn cước; Cấp đổi thẻ căn cước; làm lại căn cước bị mất; đổi thẻ căn cước khi đủ tuổi; cấp lại thẻ căn cước công dân; Cấp lại hoặc cấp đổi thẻ căn cước\nThủ tục này dùng khi thẻ căn cước bị mất hoặc hư hỏng (cấp lại), hoặc khi bạn cần đổi thẻ vì đến tuổi cấp đổi, thay đổi/cải chính thông tin, thay đổi nhân dạng, sai sót trên thẻ... (cấp đổi). Cấp lại do mất/hư hỏng làm được trực tuyến toàn trình vì cơ quan dùng lại ảnh khuôn mặt, vân tay, mống mắt đã thu lần gần nhất. Cấp đổi thì kênh trực tuyến để kiểm tra dữ liệu và đặt lịch, còn người từ đủ 06 tuổi vẫn phải đến cơ quan quản lý căn cước để thu nhận sinh trắc học; trẻ dưới 06 tuổi không thu sinh trắc học. Kết quả nhận trong 07 ngày làm việc."
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "official_title": "Đăng ký thường trú",
+    "citizen_title": "Đăng ký hộ khẩu thường trú (nhập khẩu)",
+    "domain": "cư trú",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "1.004222"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "detailed",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký thường trú",
+      "nhập hộ khẩu",
+      "làm hộ khẩu",
+      "chuyển hộ khẩu",
+      "đăng ký hộ khẩu",
+      "đăng ký thường trú ở nhà chồng",
+      "đăng ký thường trú nhà thuê",
+      "nhập khẩu về nhà chồng/vợ",
+      "làm sổ hộ khẩu",
+      "hộ khẩu thường trú",
+      "đăng ký nơi ở",
+      "Đăng ký hộ khẩu thường trú (nhập khẩu)"
+    ],
+    "aliases_folded": [
+      "dang ky thuong tru",
+      "nhap ho khau",
+      "lam ho khau",
+      "chuyen ho khau",
+      "dang ky ho khau",
+      "dang ky thuong tru o nha chong",
+      "dang ky thuong tru nha thue",
+      "nhap khau ve nha chong/vo",
+      "lam so ho khau",
+      "ho khau thuong tru",
+      "dang ky noi o",
+      "dang ky ho khau thuong tru (nhap khau)"
+    ],
+    "summary_plain_vi": "Khi bạn chuyển đến sống ổn định, lâu dài tại một chỗ ở hợp pháp (nhà mình mua, về ở với người thân, hoặc thuê/mượn/ở nhờ đủ điều kiện), bạn đăng ký thường trú tại đó. Kết quả là nơi thường trú mới được cập nhật vào Cơ sở dữ liệu cư trú — không còn cấp sổ hộ khẩu giấy. Làm tại công an xã/phường nơi ở mới hoặc nộp online qua VNeID/Cổng Dịch vụ công quốc gia.",
+    "authority_name": "Công an cấp xã (xã, phường, đặc khu) nơi có chỗ ở hợp pháp",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Đăng ký thường trú",
+        "citizen_label_vi": "Đăng ký nơi thường trú mới",
+        "service_code": "1.004222",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26360"
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký thường trú\nĐăng ký hộ khẩu thường trú (nhập khẩu)\ncư trú\nĐăng ký thường trú; nhập hộ khẩu; làm hộ khẩu; chuyển hộ khẩu; đăng ký hộ khẩu; đăng ký thường trú ở nhà chồng; đăng ký thường trú nhà thuê; nhập khẩu về nhà chồng/vợ; làm sổ hộ khẩu; hộ khẩu thường trú; đăng ký nơi ở; Đăng ký hộ khẩu thường trú (nhập khẩu)\nKhi bạn chuyển đến sống ổn định, lâu dài tại một chỗ ở hợp pháp (nhà mình mua, về ở với người thân, hoặc thuê/mượn/ở nhờ đủ điều kiện), bạn đăng ký thường trú tại đó. Kết quả là nơi thường trú mới được cập nhật vào Cơ sở dữ liệu cư trú — không còn cấp sổ hộ khẩu giấy. Làm tại công an xã/phường nơi ở mới hoặc nộp online qua VNeID/Cổng Dịch vụ công quốc gia."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "official_title": "Đăng ký tạm trú",
+    "citizen_title": "Đăng ký tạm trú (làm tạm trú khi thuê trọ, đi làm, đi học xa nhà)",
+    "domain": "cư trú",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "1.004194"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "detailed",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký tạm trú",
+      "mới thuê trọ",
+      "ở trọ",
+      "làm tạm trú",
+      "đăng ký tạm trú online",
+      "làm kt3",
+      "chuyển lên thành phố đi làm",
+      "tạm trú tạm vắng",
+      "đăng ký tạm trú cho người thuê trọ",
+      "làm sổ tạm trú",
+      "Đăng ký tạm trú (làm tạm trú khi thuê trọ, đi làm, đi học xa nhà)"
+    ],
+    "aliases_folded": [
+      "dang ky tam tru",
+      "moi thue tro",
+      "o tro",
+      "lam tam tru",
+      "dang ky tam tru online",
+      "lam kt3",
+      "chuyen len thanh pho di lam",
+      "tam tru tam vang",
+      "dang ky tam tru cho nguoi thue tro",
+      "lam so tam tru",
+      "dang ky tam tru (lam tam tru khi thue tro, di lam, di hoc xa nha)"
+    ],
+    "summary_plain_vi": "Khi bạn đến sinh sống tại một chỗ ở hợp pháp ngoài phạm vi xã/phường nơi đăng ký thường trú để lao động, học tập hoặc mục đích khác từ 30 ngày trở lên, bạn phải đăng ký tạm trú tại công an xã/phường nơi ở tạm đó. Kết quả là thông tin tạm trú được cập nhật vào Cơ sở dữ liệu về cư trú (thông báo bằng mẫu CT08) — không còn cấp sổ tạm trú giấy. Có thể nộp trực tuyến qua VNeID/Cổng DVC quốc gia hoặc trực tiếp; cơ quan giải quyết trong 3 ngày làm việc. Lệ phí 15.000đ nộp trực tiếp / 7.000đ nộp online (cá nhân, hộ gia đình). Thời hạn tạm trú tối đa mỗi lần là 02 năm và được gia hạn nhiều lần.",
+    "authority_name": "Công an cấp xã (xã, phường, đặc khu) nơi công dân dự kiến tạm trú",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Đăng ký tạm trú (cá nhân, hộ gia đình)",
+        "citizen_label_vi": "Đăng ký tạm trú cho bản thân hoặc gia đình",
+        "service_code": "1.004194",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356"
+      },
+      {
+        "variant_id": "V02",
+        "title_vi": "Đăng ký tạm trú theo danh sách (cơ sở, tổ chức)",
+        "citizen_label_vi": "Cơ sở, tổ chức đăng ký tạm trú cho nhiều người cùng lúc",
+        "service_code": null,
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356"
+      },
+      {
+        "variant_id": "V03",
+        "title_vi": "Đăng ký tạm trú tại đơn vị Quân đội (nhánh Bộ Quốc phòng)",
+        "citizen_label_vi": "Tạm trú tại nơi đơn vị đóng quân trong Quân đội",
+        "service_code": null,
+        "agency_portal_url": null
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký tạm trú\nĐăng ký tạm trú (làm tạm trú khi thuê trọ, đi làm, đi học xa nhà)\ncư trú\nĐăng ký tạm trú; mới thuê trọ; ở trọ; làm tạm trú; đăng ký tạm trú online; làm kt3; chuyển lên thành phố đi làm; tạm trú tạm vắng; đăng ký tạm trú cho người thuê trọ; làm sổ tạm trú; Đăng ký tạm trú (làm tạm trú khi thuê trọ, đi làm, đi học xa nhà)\nKhi bạn đến sinh sống tại một chỗ ở hợp pháp ngoài phạm vi xã/phường nơi đăng ký thường trú để lao động, học tập hoặc mục đích khác từ 30 ngày trở lên, bạn phải đăng ký tạm trú tại công an xã/phường nơi ở tạm đó. Kết quả là thông tin tạm trú được cập nhật vào Cơ sở dữ liệu về cư trú (thông báo bằng mẫu CT08) — không còn cấp sổ tạm trú giấy. Có thể nộp trực tuyến qua VNeID/Cổng DVC quốc gia hoặc trực tiếp; cơ quan giải quyết trong 3 ngày làm việc. Lệ phí 15.000đ nộp trực tiếp / 7.000đ nộp online (cá nhân, hộ gia đình). Thời hạn tạm trú tối đa mỗi lần là 02 năm và được gia hạn nhiều lần."
+  },
+  {
+    "procedure_id": "TTHC_005",
+    "official_title": "Khai báo tạm vắng",
+    "citizen_title": "Khai báo tạm vắng (báo vắng mặt khỏi nơi cư trú)",
+    "domain": "cư trú",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "1.003677"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "detailed",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Khai báo tạm vắng",
+      "báo tạm vắng",
+      "khai tạm vắng",
+      "báo vắng mặt với công an",
+      "tạm vắng vneid",
+      "khai báo tạm vắng online",
+      "xin giấy tạm vắng",
+      "Khai báo tạm vắng (báo vắng mặt khỏi nơi cư trú)"
+    ],
+    "aliases_folded": [
+      "khai bao tam vang",
+      "bao tam vang",
+      "khai tam vang",
+      "bao vang mat voi cong an",
+      "tam vang vneid",
+      "khai bao tam vang online",
+      "xin giay tam vang",
+      "khai bao tam vang (bao vang mat khoi noi cu tru)"
+    ],
+    "summary_plain_vi": "Khi bạn thuộc diện phải khai báo tạm vắng theo Điều 31 Luật Cư trú (ví dụ: đi khỏi xã nơi thường trú từ 12 tháng; người trong độ tuổi thực hiện nghĩa vụ quân sự; hoặc bị can, bị cáo đang tại ngoại, người đang chấp hành án...), bạn báo cho công an cấp xã biết việc vắng mặt khỏi nơi cư trú. Không thu phí, giải quyết trong 1 ngày làm việc (phức tạp: tối đa 2 ngày). Nhóm thông thường (điểm c, d) khai được hoàn toàn online trên VNeID/cổng dịch vụ công hoặc qua điện thoại, hộp thư điện tử niêm yết; riêng nhóm đang bị giám sát, quản lý (điểm a, b) bắt buộc khai trực tiếp kèm văn bản đồng ý của cơ quan giám sát, quản lý.",
+    "authority_name": "Công an cấp xã (xã, phường, đặc khu) nơi cư trú",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Khai báo tạm vắng — nhóm điểm c, d khoản 1 Điều 31 Luật Cư trú",
+        "citizen_label_vi": "Đi khỏi xã nơi thường trú từ 12 tháng / người trong độ tuổi thực hiện nghĩa vụ quân sự",
+        "service_code": "1.003677",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26351"
+      },
+      {
+        "variant_id": "V02",
+        "title_vi": "Khai báo tạm vắng — nhóm điểm a, b khoản 1 Điều 31 Luật Cư trú (bắt buộc trực tiếp)",
+        "citizen_label_vi": "Bị can, bị cáo đang tại ngoại; người đang chấp hành án... (đang bị cơ quan nhà nước giám sát, quản lý)",
+        "service_code": "1.003677",
+        "agency_portal_url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26351"
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Khai báo tạm vắng\nKhai báo tạm vắng (báo vắng mặt khỏi nơi cư trú)\ncư trú\nKhai báo tạm vắng; báo tạm vắng; khai tạm vắng; báo vắng mặt với công an; tạm vắng vneid; khai báo tạm vắng online; xin giấy tạm vắng; Khai báo tạm vắng (báo vắng mặt khỏi nơi cư trú)\nKhi bạn thuộc diện phải khai báo tạm vắng theo Điều 31 Luật Cư trú (ví dụ: đi khỏi xã nơi thường trú từ 12 tháng; người trong độ tuổi thực hiện nghĩa vụ quân sự; hoặc bị can, bị cáo đang tại ngoại, người đang chấp hành án...), bạn báo cho công an cấp xã biết việc vắng mặt khỏi nơi cư trú. Không thu phí, giải quyết trong 1 ngày làm việc (phức tạp: tối đa 2 ngày). Nhóm thông thường (điểm c, d) khai được hoàn toàn online trên VNeID/cổng dịch vụ công hoặc qua điện thoại, hộp thư điện tử niêm yết; riêng nhóm đang bị giám sát, quản lý (điểm a, b) bắt buộc khai trực tiếp kèm văn bản đồng ý của cơ quan giám sát, quản lý."
+  },
+  {
+    "procedure_id": "TTHC_006",
+    "official_title": "Thông báo lưu trú",
+    "citizen_title": "Báo với công an khi có khách đến ở lại (thông báo lưu trú)",
+    "domain": "cư trú",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "2.001159"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "detailed",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Thông báo lưu trú",
+      "khai báo lưu trú",
+      "báo khách ở qua đêm",
+      "khai báo khách trọ",
+      "khách ngủ lại nhà",
+      "thông báo lưu trú vneid",
+      "báo khách ở qua đêm với công an",
+      "khai báo tạm trú cho khách",
+      "đăng ký lưu trú",
+      "Báo với công an khi có khách đến ở lại (thông báo lưu trú)"
+    ],
+    "aliases_folded": [
+      "thong bao luu tru",
+      "khai bao luu tru",
+      "bao khach o qua dem",
+      "khai bao khach tro",
+      "khach ngu lai nha",
+      "thong bao luu tru vneid",
+      "bao khach o qua dem voi cong an",
+      "khai bao tam tru cho khach",
+      "dang ky luu tru",
+      "bao voi cong an khi co khach den o lai (thong bao luu tru)"
+    ],
+    "summary_plain_vi": "Khi có người đến ở lại ngắn hạn tại nhà bạn, nhà trọ, khách sạn, cơ sở y tế... (ngoài nơi cư trú của họ), việc lưu trú đó phải được thông báo cho công an cấp xã nơi có cơ sở lưu trú. Cách nhanh nhất là khai trên VNeID (mục Thủ tục hành chính > Thông báo lưu trú) — toàn trình, tiếp nhận ngay, không thu phí. Cũng có thể báo trực tiếp tại công an xã, hoặc qua số điện thoại/hộp thư điện tử được niêm yết. Thời điểm thông báo: trước 23 giờ ngày bắt đầu lưu trú; nếu khách đến sau 23 giờ thì trước 8 giờ sáng hôm sau.",
+    "authority_name": "Công an cấp xã — cơ quan đăng ký cư trú nơi có cơ sở lưu trú",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Thông báo lưu trú",
+        "citizen_label_vi": "Báo có người đến ở lại (lưu trú)",
+        "service_code": "2.001159",
+        "agency_portal_url": null
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Thông báo lưu trú\nBáo với công an khi có khách đến ở lại (thông báo lưu trú)\ncư trú\nThông báo lưu trú; khai báo lưu trú; báo khách ở qua đêm; khai báo khách trọ; khách ngủ lại nhà; thông báo lưu trú vneid; báo khách ở qua đêm với công an; khai báo tạm trú cho khách; đăng ký lưu trú; Báo với công an khi có khách đến ở lại (thông báo lưu trú)\nKhi có người đến ở lại ngắn hạn tại nhà bạn, nhà trọ, khách sạn, cơ sở y tế... (ngoài nơi cư trú của họ), việc lưu trú đó phải được thông báo cho công an cấp xã nơi có cơ sở lưu trú. Cách nhanh nhất là khai trên VNeID (mục Thủ tục hành chính > Thông báo lưu trú) — toàn trình, tiếp nhận ngay, không thu phí. Cũng có thể báo trực tiếp tại công an xã, hoặc qua số điện thoại/hộp thư điện tử được niêm yết. Thời điểm thông báo: trước 23 giờ ngày bắt đầu lưu trú; nếu khách đến sau 23 giờ thì trước 8 giờ sáng hôm sau."
+  },
+  {
+    "procedure_id": "TTHC_007",
+    "official_title": "Đăng ký, cấp biển số mô tô, xe gắn máy",
+    "citizen_title": "Làm biển số và giấy đăng ký xe máy",
+    "domain": "đăng ký xe",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký, cấp biển số mô tô, xe gắn máy",
+      "đăng ký xe máy",
+      "làm biển số xe máy",
+      "cấp biển số mô tô",
+      "đăng ký xe gắn máy",
+      "bấm biển xe máy",
+      "đăng ký xe máy mới mua",
+      "sang tên xe máy",
+      "đăng ký xe lần đầu",
+      "biển số định danh",
+      "giấy đăng ký xe",
+      "Làm biển số và giấy đăng ký xe máy"
+    ],
+    "aliases_folded": [
+      "dang ky, cap bien so mo to, xe gan may",
+      "dang ky xe may",
+      "lam bien so xe may",
+      "cap bien so mo to",
+      "dang ky xe gan may",
+      "bam bien xe may",
+      "dang ky xe may moi mua",
+      "sang ten xe may",
+      "dang ky xe lan dau",
+      "bien so dinh danh",
+      "giay dang ky xe",
+      "lam bien so va giay dang ky xe may"
+    ],
+    "summary_plain_vi": "Khi bạn mua xe mô tô, xe gắn máy (xe mới hoặc xe đã qua sử dụng), bạn làm thủ tục đăng ký để được cấp chứng nhận đăng ký xe và biển số định danh. Xe mới sản xuất trong nước (từ 01/3/2025) và xe nhập khẩu (từ 01/1/2025) đăng ký được toàn trình online tại nhà — biển số cấp ngẫu nhiên, nhận biển và giấy đăng ký qua bưu chính. Xe đã qua sử dụng, sang tên thì kê khai online một phần và vẫn phải đưa xe đến cà số khung, số máy. Từ 01/7/2025 được chọn BẤT KỲ công an xã nào trong tỉnh, hoặc Phòng Cảnh sát giao thông.",
+    "authority_name": "Công an cấp xã (được chọn bất kỳ công an xã nào trong tỉnh từ 01/7/2025) hoặc Phòng Cảnh sát giao thông Công an cấp tỉnh; trường hợp đặc thù tại Cục Cảnh sát giao thông",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Đăng ký lần đầu xe mô tô, xe gắn máy sản xuất, lắp ráp trong nước (xe mới)",
+        "citizen_label_vi": "Xe mới mua trong nước (chưa từng đăng ký)",
+        "service_code": null,
+        "agency_portal_url": null
+      },
+      {
+        "variant_id": "V02",
+        "title_vi": "Đăng ký lần đầu xe mô tô, xe gắn máy nhập khẩu (xe mới)",
+        "citizen_label_vi": "Xe nhập khẩu mới (chưa từng đăng ký)",
+        "service_code": null,
+        "agency_portal_url": null
+      },
+      {
+        "variant_id": "V03",
+        "title_vi": "Đăng ký xe đã qua sử dụng, sang tên và các trường hợp khác",
+        "citizen_label_vi": "Xe cũ mua lại / sang tên đổi chủ",
+        "service_code": null,
+        "agency_portal_url": null
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký, cấp biển số mô tô, xe gắn máy\nLàm biển số và giấy đăng ký xe máy\nđăng ký xe\nĐăng ký, cấp biển số mô tô, xe gắn máy; đăng ký xe máy; làm biển số xe máy; cấp biển số mô tô; đăng ký xe gắn máy; bấm biển xe máy; đăng ký xe máy mới mua; sang tên xe máy; đăng ký xe lần đầu; biển số định danh; giấy đăng ký xe; Làm biển số và giấy đăng ký xe máy\nKhi bạn mua xe mô tô, xe gắn máy (xe mới hoặc xe đã qua sử dụng), bạn làm thủ tục đăng ký để được cấp chứng nhận đăng ký xe và biển số định danh. Xe mới sản xuất trong nước (từ 01/3/2025) và xe nhập khẩu (từ 01/1/2025) đăng ký được toàn trình online tại nhà — biển số cấp ngẫu nhiên, nhận biển và giấy đăng ký qua bưu chính. Xe đã qua sử dụng, sang tên thì kê khai online một phần và vẫn phải đưa xe đến cà số khung, số máy. Từ 01/7/2025 được chọn BẤT KỲ công an xã nào trong tỉnh, hoặc Phòng Cảnh sát giao thông."
+  },
+  {
+    "procedure_id": "TTHC_008",
+    "official_title": "Thu tiền nộp phạt xử lý vi phạm hành chính trong lĩnh vực giao thông đường bộ qua thiết bị ghi hình",
+    "citizen_title": null,
+    "domain": "xử phạt giao thông",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Thu tiền nộp phạt xử lý vi phạm hành chính trong lĩnh vực giao thông đường bộ qua thiết bị ghi hình",
+      "nộp phạt nguội",
+      "đóng phạt camera",
+      "nộp tiền vi phạm giao thông",
+      "phạt giao thông qua hình ảnh"
+    ],
+    "aliases_folded": [
+      "thu tien nop phat xu ly vi pham hanh chinh trong linh vuc giao thong duong bo qua thiet bi ghi hinh",
+      "nop phat nguoi",
+      "dong phat camera",
+      "nop tien vi pham giao thong",
+      "phat giao thong qua hinh anh"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Thu tiền nộp phạt xử lý vi phạm hành chính trong lĩnh vực giao thông đường bộ qua thiết bị ghi hình\nxử phạt giao thông\nThu tiền nộp phạt xử lý vi phạm hành chính trong lĩnh vực giao thông đường bộ qua thiết bị ghi hình; nộp phạt nguội; đóng phạt camera; nộp tiền vi phạm giao thông; phạt giao thông qua hình ảnh"
+  },
+  {
+    "procedure_id": "TTHC_009",
+    "official_title": "Đăng ký khai sinh",
+    "citizen_title": null,
+    "domain": "hộ tịch",
+    "lead_organization": "Bộ Tư pháp và UBND cấp xã",
+    "service_codes": [
+      "1.001193"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký khai sinh",
+      "làm giấy khai sinh",
+      "đăng ký khai sinh cho con",
+      "em bé mới sinh",
+      "khai sinh em bé"
+    ],
+    "aliases_folded": [
+      "dang ky khai sinh",
+      "lam giay khai sinh",
+      "dang ky khai sinh cho con",
+      "em be moi sinh",
+      "khai sinh em be"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": "Báo cáo 17/7/2026 xác nhận mã 1.001193; mã 2.000528 cũ cần xác minh lại",
+    "retrieval_text": "Đăng ký khai sinh\nhộ tịch\nĐăng ký khai sinh; làm giấy khai sinh; đăng ký khai sinh cho con; em bé mới sinh; khai sinh em bé"
+  },
+  {
+    "procedure_id": "TTHC_010",
+    "official_title": "Đăng ký khai tử",
+    "citizen_title": "Đăng ký khai tử (làm giấy chứng tử) cho người thân vừa mất",
+    "domain": "hộ tịch",
+    "lead_organization": "Bộ Tư pháp và UBND cấp xã",
+    "service_codes": [
+      "1.000656"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký khai tử",
+      "làm giấy khai tử",
+      "báo tử",
+      "thủ tục khi người thân mất",
+      "làm giấy chứng tử",
+      "khai tử cho người thân",
+      "khai tử",
+      "trích lục khai tử",
+      "Đăng ký khai tử (làm giấy chứng tử) cho người thân vừa mất"
+    ],
+    "aliases_folded": [
+      "dang ky khai tu",
+      "lam giay khai tu",
+      "bao tu",
+      "thu tuc khi nguoi than mat",
+      "lam giay chung tu",
+      "khai tu cho nguoi than",
+      "khai tu",
+      "trich luc khai tu",
+      "dang ky khai tu (lam giay chung tu) cho nguoi than vua mat"
+    ],
+    "summary_plain_vi": "Khi trong gia đình có người qua đời, thân nhân đăng ký khai tử tại UBND cấp xã nơi cư trú cuối cùng của người mất. Hồ sơ gồm tờ khai và Giấy báo tử. Kết quả là Trích lục khai tử (bản điện tử hoặc bản giấy), giải quyết ngay trong ngày làm việc; trường hợp cần xác minh thì tối đa 3 ngày. Nếu muốn làm luôn xóa đăng ký thường trú và hưởng mai táng phí, tử tuất thì nên dùng dịch vụ liên thông trực tuyến (TTHC_016).",
+    "authority_name": "UBND cấp xã nơi cư trú cuối cùng của người mất — công chức tư pháp, hộ tịch",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Đăng ký khai tử (thủ tục đơn lẻ)",
+        "citizen_label_vi": "Khai tử cho người thân vừa mất",
+        "service_code": "1.000656",
+        "agency_portal_url": null
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký khai tử\nĐăng ký khai tử (làm giấy chứng tử) cho người thân vừa mất\nhộ tịch\nĐăng ký khai tử; làm giấy khai tử; báo tử; thủ tục khi người thân mất; làm giấy chứng tử; khai tử cho người thân; khai tử; trích lục khai tử; Đăng ký khai tử (làm giấy chứng tử) cho người thân vừa mất\nKhi trong gia đình có người qua đời, thân nhân đăng ký khai tử tại UBND cấp xã nơi cư trú cuối cùng của người mất. Hồ sơ gồm tờ khai và Giấy báo tử. Kết quả là Trích lục khai tử (bản điện tử hoặc bản giấy), giải quyết ngay trong ngày làm việc; trường hợp cần xác minh thì tối đa 3 ngày. Nếu muốn làm luôn xóa đăng ký thường trú và hưởng mai táng phí, tử tuất thì nên dùng dịch vụ liên thông trực tuyến (TTHC_016)."
+  },
+  {
+    "procedure_id": "TTHC_011",
+    "official_title": "Đăng ký kết hôn",
+    "citizen_title": "Đăng ký kết hôn (làm giấy kết hôn)",
+    "domain": "hộ tịch",
+    "lead_organization": "Bộ Tư pháp và UBND cấp xã",
+    "service_codes": [
+      "1.000894"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "in_verification",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký kết hôn",
+      "làm giấy đăng ký kết hôn",
+      "đăng ký cưới",
+      "thủ tục kết hôn",
+      "cưới hợp pháp",
+      "làm giấy kết hôn",
+      "làm hôn thú",
+      "đăng ký kết hôn với người nước ngoài tại UBND cấp huyện",
+      "đăng ký kết hôn online",
+      "kết hôn có yếu tố nước ngoài",
+      "giấy chứng nhận kết hôn",
+      "Đăng ký kết hôn (làm giấy kết hôn)"
+    ],
+    "aliases_folded": [
+      "dang ky ket hon",
+      "lam giay dang ky ket hon",
+      "dang ky cuoi",
+      "thu tuc ket hon",
+      "cuoi hop phap",
+      "lam giay ket hon",
+      "lam hon thu",
+      "dang ky ket hon voi nguoi nuoc ngoai tai ubnd cap huyen",
+      "dang ky ket hon online",
+      "ket hon co yeu to nuoc ngoai",
+      "giay chung nhan ket hon",
+      "dang ky ket hon (lam giay ket hon)"
+    ],
+    "summary_plain_vi": "Khi hai bạn muốn trở thành vợ chồng hợp pháp, hai bên nam, nữ đăng ký kết hôn tại UBND cấp xã. Có thể nộp hồ sơ online qua dichvucong.gov.vn (đăng nhập VNeID) nhưng KHÔNG thể làm 100% từ xa: khi nhận kết quả, cả hai người bắt buộc cùng có mặt tại UBND xã để ký Sổ đăng ký kết hôn và Giấy chứng nhận kết hôn, mỗi bên nhận 1 bản chính. Miễn lệ phí; giải quyết trong ngày (cần xác minh: tối đa 5 ngày làm việc).",
+    "authority_name": "UBND cấp xã (xã, phường, đặc khu) — công chức tư pháp, hộ tịch",
+    "variants": [
+      {
+        "variant_id": "V01",
+        "title_vi": "Đăng ký kết hôn trong nước (hai công dân Việt Nam cư trú trong nước)",
+        "citizen_label_vi": "Hai người Việt Nam đăng ký kết hôn",
+        "service_code": "1.000894",
+        "agency_portal_url": null
+      },
+      {
+        "variant_id": "V02",
+        "title_vi": "Đăng ký kết hôn có yếu tố nước ngoài",
+        "citizen_label_vi": "Kết hôn với người nước ngoài / người Việt Nam định cư ở nước ngoài",
+        "service_code": null,
+        "agency_portal_url": null
+      }
+    ],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký kết hôn\nĐăng ký kết hôn (làm giấy kết hôn)\nhộ tịch\nĐăng ký kết hôn; làm giấy đăng ký kết hôn; đăng ký cưới; thủ tục kết hôn; cưới hợp pháp; làm giấy kết hôn; làm hôn thú; đăng ký kết hôn với người nước ngoài tại UBND cấp huyện; đăng ký kết hôn online; kết hôn có yếu tố nước ngoài; giấy chứng nhận kết hôn; Đăng ký kết hôn (làm giấy kết hôn)\nKhi hai bạn muốn trở thành vợ chồng hợp pháp, hai bên nam, nữ đăng ký kết hôn tại UBND cấp xã. Có thể nộp hồ sơ online qua dichvucong.gov.vn (đăng nhập VNeID) nhưng KHÔNG thể làm 100% từ xa: khi nhận kết quả, cả hai người bắt buộc cùng có mặt tại UBND xã để ký Sổ đăng ký kết hôn và Giấy chứng nhận kết hôn, mỗi bên nhận 1 bản chính. Miễn lệ phí; giải quyết trong ngày (cần xác minh: tối đa 5 ngày làm việc)."
+  },
+  {
+    "procedure_id": "TTHC_012",
+    "official_title": "Cấp, cấp lại, sửa đổi, bổ sung hộ chiếu phổ thông",
+    "citizen_title": null,
+    "domain": "xuất nhập cảnh",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "1.001456"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Cấp, cấp lại, sửa đổi, bổ sung hộ chiếu phổ thông",
+      "làm hộ chiếu",
+      "cấp lại hộ chiếu",
+      "đổi hộ chiếu",
+      "passport"
+    ],
+    "aliases_folded": [
+      "cap, cap lai, sua doi, bo sung ho chieu pho thong",
+      "lam ho chieu",
+      "cap lai ho chieu",
+      "doi ho chieu",
+      "passport"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Cấp, cấp lại, sửa đổi, bổ sung hộ chiếu phổ thông\nxuất nhập cảnh\nCấp, cấp lại, sửa đổi, bổ sung hộ chiếu phổ thông; làm hộ chiếu; cấp lại hộ chiếu; đổi hộ chiếu; passport"
+  },
+  {
+    "procedure_id": "TTHC_013",
+    "official_title": "Thủ tục làm con dấu mới và cấp Giấy chứng nhận đã đăng ký mẫu dấu",
+    "citizen_title": null,
+    "domain": "con dấu",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "2.001428"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Thủ tục làm con dấu mới và cấp Giấy chứng nhận đã đăng ký mẫu dấu",
+      "làm con dấu mới",
+      "đăng ký mẫu dấu",
+      "cấp giấy chứng nhận mẫu dấu",
+      "làm lại con dấu"
+    ],
+    "aliases_folded": [
+      "thu tuc lam con dau moi va cap giay chung nhan da dang ky mau dau",
+      "lam con dau moi",
+      "dang ky mau dau",
+      "cap giay chung nhan mau dau",
+      "lam lai con dau"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Thủ tục làm con dấu mới và cấp Giấy chứng nhận đã đăng ký mẫu dấu\ncon dấu\nThủ tục làm con dấu mới và cấp Giấy chứng nhận đã đăng ký mẫu dấu; làm con dấu mới; đăng ký mẫu dấu; cấp giấy chứng nhận mẫu dấu; làm lại con dấu"
+  },
+  {
+    "procedure_id": "TTHC_014",
+    "official_title": "Thủ tục làm con dấu thu nhỏ, dấu nổi, dấu xi và cấp Giấy chứng nhận đã đăng ký mẫu con dấu",
+    "citizen_title": null,
+    "domain": "con dấu",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "2.001329"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Thủ tục làm con dấu thu nhỏ, dấu nổi, dấu xi và cấp Giấy chứng nhận đã đăng ký mẫu con dấu",
+      "làm dấu nổi",
+      "làm dấu xi",
+      "làm con dấu thu nhỏ",
+      "đăng ký dấu nổi"
+    ],
+    "aliases_folded": [
+      "thu tuc lam con dau thu nho, dau noi, dau xi va cap giay chung nhan da dang ky mau con dau",
+      "lam dau noi",
+      "lam dau xi",
+      "lam con dau thu nho",
+      "dang ky dau noi"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Thủ tục làm con dấu thu nhỏ, dấu nổi, dấu xi và cấp Giấy chứng nhận đã đăng ký mẫu con dấu\ncon dấu\nThủ tục làm con dấu thu nhỏ, dấu nổi, dấu xi và cấp Giấy chứng nhận đã đăng ký mẫu con dấu; làm dấu nổi; làm dấu xi; làm con dấu thu nhỏ; đăng ký dấu nổi"
+  },
+  {
+    "procedure_id": "TTHC_015",
+    "official_title": "Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ dưới 6 tuổi",
+    "citizen_title": null,
+    "domain": "liên thông hộ tịch – cư trú – bảo hiểm y tế",
+    "lead_organization": "Văn phòng Chính phủ phối hợp Bộ Tư pháp, Bộ Công an và Bảo hiểm xã hội Việt Nam",
+    "service_codes": [],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ dưới 6 tuổi",
+      "khai sinh nhập hộ khẩu bhyt cho bé",
+      "làm khai sinh và bảo hiểm y tế cho trẻ",
+      "liên thông khai sinh",
+      "thủ tục cho trẻ dưới 6 tuổi"
+    ],
+    "aliases_folded": [
+      "lien thong dang ky khai sinh, dang ky thuong tru, cap the bao hiem y te cho tre duoi 6 tuoi",
+      "khai sinh nhap ho khau bhyt cho be",
+      "lam khai sinh va bao hiem y te cho tre",
+      "lien thong khai sinh",
+      "thu tuc cho tre duoi 6 tuoi"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ dưới 6 tuổi\nliên thông hộ tịch – cư trú – bảo hiểm y tế\nLiên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ dưới 6 tuổi; khai sinh nhập hộ khẩu bhyt cho bé; làm khai sinh và bảo hiểm y tế cho trẻ; liên thông khai sinh; thủ tục cho trẻ dưới 6 tuổi"
+  },
+  {
+    "procedure_id": "TTHC_016",
+    "official_title": "Liên thông đăng ký khai tử, xóa đăng ký thường trú, trợ cấp mai táng phí",
+    "citizen_title": null,
+    "domain": "liên thông hộ tịch – cư trú – an sinh",
+    "lead_organization": "Văn phòng Chính phủ phối hợp cơ quan hộ tịch, cư trú và an sinh",
+    "service_codes": [
+      "1.007073",
+      "2.002622"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Liên thông đăng ký khai tử, xóa đăng ký thường trú, trợ cấp mai táng phí",
+      "khai tử xóa hộ khẩu",
+      "trợ cấp mai táng",
+      "liên thông khai tử",
+      "người thân mất cần làm thủ tục gì"
+    ],
+    "aliases_folded": [
+      "lien thong dang ky khai tu, xoa dang ky thuong tru, tro cap mai tang phi",
+      "khai tu xoa ho khau",
+      "tro cap mai tang",
+      "lien thong khai tu",
+      "nguoi than mat can lam thu tuc gi"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Liên thông đăng ký khai tử, xóa đăng ký thường trú, trợ cấp mai táng phí\nliên thông hộ tịch – cư trú – an sinh\nLiên thông đăng ký khai tử, xóa đăng ký thường trú, trợ cấp mai táng phí; khai tử xóa hộ khẩu; trợ cấp mai táng; liên thông khai tử; người thân mất cần làm thủ tục gì"
+  },
+  {
+    "procedure_id": "TTHC_017",
+    "official_title": "Tích hợp tính giảm trừ mức đóng trong gia hạn thẻ bảo hiểm y tế theo hộ gia đình",
+    "citizen_title": null,
+    "domain": "bảo hiểm y tế",
+    "lead_organization": "Bảo hiểm xã hội Việt Nam",
+    "service_codes": [],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Tích hợp tính giảm trừ mức đóng trong gia hạn thẻ bảo hiểm y tế theo hộ gia đình",
+      "gia hạn bhyt hộ gia đình",
+      "giảm trừ bảo hiểm y tế hộ gia đình",
+      "đóng bhyt theo hộ",
+      "gia hạn thẻ bhyt"
+    ],
+    "aliases_folded": [
+      "tich hop tinh giam tru muc dong trong gia han the bao hiem y te theo ho gia dinh",
+      "gia han bhyt ho gia dinh",
+      "giam tru bao hiem y te ho gia dinh",
+      "dong bhyt theo ho",
+      "gia han the bhyt"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Tích hợp tính giảm trừ mức đóng trong gia hạn thẻ bảo hiểm y tế theo hộ gia đình\nbảo hiểm y tế\nTích hợp tính giảm trừ mức đóng trong gia hạn thẻ bảo hiểm y tế theo hộ gia đình; gia hạn bhyt hộ gia đình; giảm trừ bảo hiểm y tế hộ gia đình; đóng bhyt theo hộ; gia hạn thẻ bhyt"
+  },
+  {
+    "procedure_id": "TTHC_018",
+    "official_title": "Đăng ký thuế lần đầu, đăng ký thay đổi thông tin đăng ký thuế đối với người nộp thuế là hộ gia đình, cá nhân",
+    "citizen_title": null,
+    "domain": "thuế",
+    "lead_organization": "Cơ quan Thuế",
+    "service_codes": [
+      "1.010244"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký thuế lần đầu, đăng ký thay đổi thông tin đăng ký thuế đối với người nộp thuế là hộ gia đình, cá nhân",
+      "đăng ký mã số thuế cá nhân",
+      "đổi thông tin mã số thuế",
+      "đăng ký thuế lần đầu",
+      "cập nhật thông tin thuế"
+    ],
+    "aliases_folded": [
+      "dang ky thue lan dau, dang ky thay doi thong tin dang ky thue doi voi nguoi nop thue la ho gia dinh, ca nhan",
+      "dang ky ma so thue ca nhan",
+      "doi thong tin ma so thue",
+      "dang ky thue lan dau",
+      "cap nhat thong tin thue"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký thuế lần đầu, đăng ký thay đổi thông tin đăng ký thuế đối với người nộp thuế là hộ gia đình, cá nhân\nthuế\nĐăng ký thuế lần đầu, đăng ký thay đổi thông tin đăng ký thuế đối với người nộp thuế là hộ gia đình, cá nhân; đăng ký mã số thuế cá nhân; đổi thông tin mã số thuế; đăng ký thuế lần đầu; cập nhật thông tin thuế"
+  },
+  {
+    "procedure_id": "TTHC_019",
+    "official_title": "Đăng ký biến động về quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất do thay đổi thông tin về người được cấp Giấy chứng nhận",
+    "citizen_title": null,
+    "domain": "đất đai",
+    "lead_organization": "Cơ quan quản lý đất đai và Văn phòng đăng ký đất đai",
+    "service_codes": [
+      "1.003877"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký biến động về quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất do thay đổi thông tin về người được cấp Giấy chứng nhận",
+      "đổi thông tin sổ đỏ",
+      "đăng ký biến động đất đai",
+      "sai tên trên giấy chứng nhận đất",
+      "cập nhật thông tin người đứng tên đất"
+    ],
+    "aliases_folded": [
+      "dang ky bien dong ve quyen su dung dat, quyen so huu tai san gan lien voi dat do thay doi thong tin ve nguoi duoc cap giay chung nhan",
+      "doi thong tin so do",
+      "dang ky bien dong dat dai",
+      "sai ten tren giay chung nhan dat",
+      "cap nhat thong tin nguoi dung ten dat"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký biến động về quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất do thay đổi thông tin về người được cấp Giấy chứng nhận\nđất đai\nĐăng ký biến động về quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất do thay đổi thông tin về người được cấp Giấy chứng nhận; đổi thông tin sổ đỏ; đăng ký biến động đất đai; sai tên trên giấy chứng nhận đất; cập nhật thông tin người đứng tên đất"
+  },
+  {
+    "procedure_id": "TTHC_020",
+    "official_title": "Cấp đổi, cấp lại giấy phép lái xe",
+    "citizen_title": null,
+    "domain": "giấy phép lái xe",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "3.000347"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Cấp đổi, cấp lại giấy phép lái xe",
+      "đổi bằng lái xe",
+      "cấp lại bằng lái",
+      "mất giấy phép lái xe",
+      "đổi giấy phép lái xe"
+    ],
+    "aliases_folded": [
+      "cap doi, cap lai giay phep lai xe",
+      "doi bang lai xe",
+      "cap lai bang lai",
+      "mat giay phep lai xe",
+      "doi giay phep lai xe"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Cấp đổi, cấp lại giấy phép lái xe\ngiấy phép lái xe\nCấp đổi, cấp lại giấy phép lái xe; đổi bằng lái xe; cấp lại bằng lái; mất giấy phép lái xe; đổi giấy phép lái xe"
+  },
+  {
+    "procedure_id": "TTHC_021",
+    "official_title": "Đăng ký dự thi tốt nghiệp trung học phổ thông quốc gia và xét tuyển đại học, cao đẳng",
+    "citizen_title": null,
+    "domain": "giáo dục",
+    "lead_organization": "Bộ Giáo dục và Đào tạo",
+    "service_codes": [],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Đăng ký dự thi tốt nghiệp trung học phổ thông quốc gia và xét tuyển đại học, cao đẳng",
+      "đăng ký thi tốt nghiệp",
+      "đăng ký thi thpt quốc gia",
+      "xét tuyển đại học",
+      "đăng ký nguyện vọng đại học"
+    ],
+    "aliases_folded": [
+      "dang ky du thi tot nghiep trung hoc pho thong quoc gia va xet tuyen dai hoc, cao dang",
+      "dang ky thi tot nghiep",
+      "dang ky thi thpt quoc gia",
+      "xet tuyen dai hoc",
+      "dang ky nguyen vong dai hoc"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Đăng ký dự thi tốt nghiệp trung học phổ thông quốc gia và xét tuyển đại học, cao đẳng\ngiáo dục\nĐăng ký dự thi tốt nghiệp trung học phổ thông quốc gia và xét tuyển đại học, cao đẳng; đăng ký thi tốt nghiệp; đăng ký thi thpt quốc gia; xét tuyển đại học; đăng ký nguyện vọng đại học"
+  },
+  {
+    "procedure_id": "TTHC_022",
+    "official_title": "Cấp phiếu lý lịch tư pháp",
+    "citizen_title": null,
+    "domain": "lý lịch tư pháp",
+    "lead_organization": "Bộ Công an",
+    "service_codes": [
+      "3.000333"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Cấp phiếu lý lịch tư pháp",
+      "làm lý lịch tư pháp",
+      "xin phiếu lý lịch tư pháp",
+      "phiếu lý lịch tư pháp số 1",
+      "cấp lý lịch tư pháp"
+    ],
+    "aliases_folded": [
+      "cap phieu ly lich tu phap",
+      "lam ly lich tu phap",
+      "xin phieu ly lich tu phap",
+      "phieu ly lich tu phap so 1",
+      "cap ly lich tu phap"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Cấp phiếu lý lịch tư pháp\nlý lịch tư pháp\nCấp phiếu lý lịch tư pháp; làm lý lịch tư pháp; xin phiếu lý lịch tư pháp; phiếu lý lịch tư pháp số 1; cấp lý lịch tư pháp"
+  },
+  {
+    "procedure_id": "TTHC_023",
+    "official_title": "Giải quyết hưởng trợ cấp thất nghiệp",
+    "citizen_title": null,
+    "domain": "việc làm – bảo hiểm thất nghiệp",
+    "lead_organization": "Cơ quan lao động, việc làm và Bảo hiểm xã hội",
+    "service_codes": [
+      "1.014320"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Giải quyết hưởng trợ cấp thất nghiệp",
+      "làm trợ cấp thất nghiệp",
+      "nhận tiền thất nghiệp",
+      "hồ sơ hưởng thất nghiệp",
+      "đăng ký trợ cấp thất nghiệp"
+    ],
+    "aliases_folded": [
+      "giai quyet huong tro cap that nghiep",
+      "lam tro cap that nghiep",
+      "nhan tien that nghiep",
+      "ho so huong that nghiep",
+      "dang ky tro cap that nghiep"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Giải quyết hưởng trợ cấp thất nghiệp\nviệc làm – bảo hiểm thất nghiệp\nGiải quyết hưởng trợ cấp thất nghiệp; làm trợ cấp thất nghiệp; nhận tiền thất nghiệp; hồ sơ hưởng thất nghiệp; đăng ký trợ cấp thất nghiệp"
+  },
+  {
+    "procedure_id": "TTHC_024",
+    "official_title": "Cấp điện mới từ lưới điện hạ áp (220/380V)",
+    "citizen_title": null,
+    "domain": "điện lực",
+    "lead_organization": "Tập đoàn Điện lực Việt Nam và đơn vị điện lực địa phương",
+    "service_codes": [
+      "3.000001"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Cấp điện mới từ lưới điện hạ áp (220/380V)",
+      "lắp điện mới",
+      "xin cấp điện nhà mới",
+      "kéo điện sinh hoạt",
+      "cấp điện hạ áp"
+    ],
+    "aliases_folded": [
+      "cap dien moi tu luoi dien ha ap (220/380v)",
+      "lap dien moi",
+      "xin cap dien nha moi",
+      "keo dien sinh hoat",
+      "cap dien ha ap"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Cấp điện mới từ lưới điện hạ áp (220/380V)\nđiện lực\nCấp điện mới từ lưới điện hạ áp (220/380V); lắp điện mới; xin cấp điện nhà mới; kéo điện sinh hoạt; cấp điện hạ áp"
+  },
+  {
+    "procedure_id": "TTHC_025",
+    "official_title": "Thay đổi chủ thể hợp đồng mua bán điện",
+    "citizen_title": null,
+    "domain": "điện lực",
+    "lead_organization": "Tập đoàn Điện lực Việt Nam và đơn vị điện lực địa phương",
+    "service_codes": [
+      "3.000099"
+    ],
+    "catalogue_status": "seeded",
+    "lifecycle_state": "active",
+    "procedure_status": "discovery_only",
+    "coverage": "discovery_only",
+    "suggestion_eligible": true,
+    "action_mode": "guide",
+    "aliases": [
+      "Thay đổi chủ thể hợp đồng mua bán điện",
+      "đổi tên hợp đồng điện",
+      "sang tên đồng hồ điện",
+      "thay chủ hợp đồng điện",
+      "chuyển tên người đứng hợp đồng điện"
+    ],
+    "aliases_folded": [
+      "thay doi chu the hop dong mua ban dien",
+      "doi ten hop dong dien",
+      "sang ten dong ho dien",
+      "thay chu hop dong dien",
+      "chuyen ten nguoi dung hop dong dien"
+    ],
+    "summary_plain_vi": null,
+    "authority_name": null,
+    "variants": [],
+    "catalogue_note_vi": null,
+    "retrieval_text": "Thay đổi chủ thể hợp đồng mua bán điện\nđiện lực\nThay đổi chủ thể hợp đồng mua bán điện; đổi tên hợp đồng điện; sang tên đồng hồ điện; thay chủ hợp đồng điện; chuyển tên người đứng hợp đồng điện"
+  }
+]

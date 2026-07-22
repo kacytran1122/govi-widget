@@ -1,0 +1,70 @@
+[
+  {
+    "rule_id": "SSR01",
+    "intent": "clarify_replace_or_exchange",
+    "question_vi": "Thẻ của bạn bị mất/hư hỏng, hay bạn cần đổi thẻ vì thông tin, độ tuổi hoặc đặc điểm thay đổi?",
+    "routes": [
+      {
+        "when": "mất hoặc hư hỏng",
+        "procedure_id": "TTHC_002",
+        "variant_id": "V01"
+      },
+      {
+        "when": "đổi do thông tin, độ tuổi hoặc nhu cầu",
+        "procedure_id": "TTHC_002",
+        "variant_id": "V02"
+      }
+    ]
+  },
+  {
+    "rule_id": "SSR02",
+    "intent": "clarify_permanent_or_temporary",
+    "question_vi": "Bạn chuyển tới ở ổn định lâu dài hay chỉ ở tạm trong một thời gian?",
+    "routes": [
+      {
+        "when": "ổn định lâu dài",
+        "procedure_id": "TTHC_003",
+        "variant_id": "V01"
+      },
+      {
+        "when": "ở tạm từ 30 ngày trở lên",
+        "procedure_id": "TTHC_004",
+        "variant_id": "V01"
+      }
+    ]
+  },
+  {
+    "rule_id": "SSR03",
+    "intent": "clarify_temporary_or_stay",
+    "question_vi": "Bạn hoặc khách ở lại ngắn hạn qua đêm, hay đến sinh sống tạm thời từ 30 ngày trở lên?",
+    "routes": [
+      {
+        "when": "khách ở qua đêm hoặc ngắn hạn",
+        "procedure_id": "TTHC_006",
+        "variant_id": "V01"
+      },
+      {
+        "when": "sinh sống tạm thời từ 30 ngày trở lên",
+        "procedure_id": "TTHC_004",
+        "variant_id": "V01"
+      }
+    ]
+  },
+  {
+    "rule_id": "SSR04",
+    "intent": "clarify_temporary_absence",
+    "question_vi": "Bạn đi khỏi nơi thường trú trong trường hợp nào và trong bao lâu?",
+    "routes": [
+      {
+        "when": "thuộc nhóm c hoặc d Điều 31",
+        "procedure_id": "TTHC_005",
+        "variant_id": "V01"
+      },
+      {
+        "when": "thuộc nhóm đang bị cơ quan quản lý, giám sát",
+        "procedure_id": "TTHC_005",
+        "variant_id": "V02"
+      }
+    ]
+  }
+]

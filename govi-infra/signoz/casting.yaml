@@ -1,0 +1,177 @@
+# SigNoz (quan trắc: trace + log + metric) — NGUỒN SỰ THẬT.
+#
+# SigNoz đã BỎ các file docker-compose/swarm dựng sẵn; giờ manifest do `foundryctl`
+# sinh ra từ chính file này. Quy trình:
+#
+#   cd govi-infra/signoz
+#   foundryctl forge -f casting.yaml -p ./pours     # sinh lại pours/
+#   ĐỌC pours/deployment/compose.yaml               # đây là thứ sắp chạy production
+#   ../ansible/run.sh                               # rải pours/ lên VM
+#   ssh … /opt/govi/deploy.sh signoz                # docker stack deploy
+#
+# CỐ Ý không dùng `foundryctl cast` (nó tự chạy `docker stack deploy` từ máy dev):
+# trạng thái VM do Ansible sở hữu — xem quy ước "đừng sửa tay trên máy" ở README.
+# Forge ở đây, để Ansible + deploy.sh làm phần đụng vào VM.
+#
+# ⚠️ `govi-infra/` bị .gitignore của repo gốc loại ra (cố ý, "không đưa lên git theo
+# yêu cầu). Nghĩa là file này KHÔNG có lịch sử git để đối chiếu: giữ bản sao ở nơi
+# khác trước khi sửa lớn, vì `git diff`/`git checkout` không cứu được.
+#
+# ⚠️ pours/ LÀ FILE SINH RA. Đừng sửa tay — sửa casting.yaml rồi forge lại.
+
+apiVersion: v1alpha1
+kind: Installation
+metadata:
+  name: signoz
+
+spec:
+  deployment:
+    flavor: swarm
+    mode: docker
+
+  # ── Ghim phiên bản ────────────────────────────────────────────────────────
+  # Foundry mặc định để image của SigNoz là `:latest`. Trên swarm, mỗi lần
+  # `docker stack deploy --resolve-image always` là một lần nâng cấp không ai
+  # duyệt — hệt cái bẫy đã làm production đổ vì lệch phiên bản Python. Ghim cứng,
+  # nâng có chủ đích bằng cách sửa số ở đây rồi forge lại.
+  #
+  # PHẢI ghim ở `image` kèm tag, KHÔNG phải ở `version`: hai khoá này tồn tại song
+  # song, `version` được ghi vào lock nhưng compose vẫn lấy tag từ `image` — khai
+  # mỗi `version` thì image cứ nằm im ở `:latest` mà không báo lỗi gì.
+  signoz:
+    spec:
+      image: signoz/signoz:v0.133.0
+      env:
+        # Tạo sẵn tài khoản quản trị NGAY LÚC KHỞI ĐỘNG ĐẦU TIÊN.
+        #
+        # Bắt buộc phải có: SigNoz mở màn hình đăng ký công khai và AI ĐĂNG KÝ
+        # ĐẦU TIÊN THÌ THÀNH ADMIN. Không có dòng này thì giữa lúc deploy xong và
+        # lúc ta kịp đăng ký là một khe hở ai vào cũng chiếm được quyền quản trị,
+        # trên một domain public. Đặt sẵn root = đóng khe hở đó lại.
+        SIGNOZ_USER_ROOT_ENABLED: "true"
+        SIGNOZ_USER_ROOT_EMAIL: admin@vietnamaichallenge-govi.team
+        SIGNOZ_USER_ROOT_ORG_NAME: govi
+        # Mật khẩu KHÔNG nằm trong repo: swarm nội suy lúc deploy, deploy.sh
+        # source từ Secret Manager (secret govi-signoz-env) rồi export —
+        # đúng cách stack-keycloak.yml đang làm.
+        #
+        # ⚠️ MẬT KHẨU PHẢI ĐỦ 4 LOẠI KÝ TỰ, nếu không SigNoz CHẾT LÚC KHỞI ĐỘNG
+        # với đúng một dòng `failed to validate config "user"` — không nói chữ
+        # "password", rất mất công lần. Luật ở types.IsPasswordValid: tối thiểu
+        # 12 byte, phải có CẢ hoa, thường, số VÀ một ký tự trong
+        #   ~!@#$%^&*()_+`-={}|[]\:"<>?,./
+        # (không có dấu cách, không có nháy đơn, không có chấm phẩy).
+        # `openssl rand -base64 | tr -d '/+='` KHÔNG đạt: nó xoá sạch ký tự đặc biệt.
+        SIGNOZ_USER_ROOT_PASSWORD: ${SIGNOZ_ROOT_PASSWORD}
+
+  ingester:
+    spec:
+      image: signoz/signoz-otel-collector:v0.144.6
+
+  # ── Kho metadata: SQLite chứ không PostgreSQL ─────────────────────────────
+  # Mặc định của Foundry là dựng thêm một Postgres riêng. Ở đây nó chỉ giữ
+  # dashboard/alert/user — vài MB — mà lại ăn nguyên một container ~300MB RAM
+  # trên cái VM 8GB đang phải nuôi backend, portal, Keycloak và Postgres của
+  # Keycloak. SQLite nhúng thẳng vào tiến trình signoz, bỏ hẳn một service.
+  metastore:
+    kind: sqlite
+
+  telemetrykeeper:
+    kind: clickhousekeeper
+
+  telemetrystore:
+    kind: clickhouse
+    spec:
+      config:
+        data:
+          # ClickHouse mặc định giành tới 90% RAM CỦA CẢ MÁY (nó nhìn RAM host,
+          # không nhìn cgroup). Để nguyên là nó bóp chết backend + Keycloak đang
+          # chạy cùng máy. Hai lớp chặn: ratio ở đây, và deploy.resources.limits
+          # ở patch bên dưới — thắt lưng lẫn dây đeo, vì tuỳ phiên bản mà
+          # ClickHouse có đọc được cgroup hay không.
+          config-0-0.yaml: |
+            max_server_memory_usage_to_ram_ratio: 0.25
+            mark_cache_size: 268435456
+            profiles:
+              default:
+                max_memory_usage: 1500000000
+                max_bytes_before_external_group_by: 750000000
+
+  # ── Patch: những thứ schema của Foundry không có chỗ khai ─────────────────
+  # (cổng, mạng, resource limit — theo đúng docs/concepts/patches.md)
+  patches:
+    - target: "deployment/compose.yaml"
+      operations:
+        # ⚠️ AN TOÀN — KHÔNG ĐƯỢC BỎ HAI PHÉP `remove` NÀY ⚠️
+        #
+        # Manifest Foundry sinh ra publish 4317/4318 (OTLP) và 8080 (UI). Trên
+        # swarm, publish = routing mesh bind ra MỌI interface của host, tức là
+        # 35.198.207.76:4317 mở toang ra Internet. Mà bản self-hosted của SigNoz
+        # KHÔNG có ingestion key — không hề xác thực. Ai cũng bơm được telemetry
+        # rác vào ClickHouse, hoặc làm đầy ổ đĩa.
+        #
+        # Bỏ publish đi thì cả ba cổng chỉ còn nghe trong mạng overlay:
+        #   - backend bắn OTLP qua govi-net, không ra Internet.
+        #   - nginx đưa UI ra ngoài qua HTTPS ở obs.* (có TLS, có màn đăng nhập).
+        - op: remove
+          path: /services/ingester/ports
+        - op: remove
+          path: /services/signoz-signoz-0/ports
+
+        # Nối vào govi-net — mạng dùng chung để nginx (stack govi) gọi được UI,
+        # và backend (stack govi) bắn được OTLP sang ingester. Mạng nội bộ
+        # signoz-network vẫn giữ nguyên cho ClickHouse/keeper nói chuyện với nhau,
+        # nên chỉ đúng hai service cần lộ mới có mặt trên mạng chung.
+        - op: add
+          path: /networks/govi-net
+          value:
+            external: true
+            name: govi-net
+        # `ingester` khai networks kiểu map (có aliases), các service khác kiểu
+        # list — nên hai phép patch dưới đây có dạng khác nhau, không phải nhầm.
+        - op: add
+          path: /services/ingester/networks/govi-net
+          value:
+            aliases:
+              - signoz-ingester
+        # Thay cả khối networks để đặt ALIAS `signoz-ui`. Nhờ alias này nginx trỏ
+        # vào một cái tên do ta đặt, không phụ thuộc cách Foundry đánh số service
+        # (`signoz-signoz-0`) — họ đổi quy ước đặt tên thì nginx vẫn nguyên.
+        - op: replace
+          path: /services/signoz-signoz-0/networks
+          value:
+            signoz-network: {}
+            govi-net:
+              aliases:
+                - signoz-ui
+
+        # ── Trần tài nguyên ──────────────────────────────────────────────────
+        # Manifest sinh ra KHÔNG có một dòng resources nào — mọi service không
+        # trần. Trên VM dùng chung thì đó là cách chắc chắn nhất để một truy vấn
+        # nặng trong SigNoz làm sập thứ đang phục vụ người dân.
+        # Tổng trần dưới đây ~4.4G, để dành đủ chỗ cho backend×2 + portal×2 +
+        # Keycloak + Postgres của nó.
+        - op: add
+          path: /services/signoz-telemetrystore-clickhouse-0-0/deploy/resources
+          value:
+            limits:
+              cpus: "2.0"
+              memory: 2560M
+        - op: add
+          path: /services/signoz-signoz-0/deploy/resources
+          value:
+            limits:
+              cpus: "1.0"
+              memory: 768M
+        - op: add
+          path: /services/ingester/deploy/resources
+          value:
+            limits:
+              cpus: "1.0"
+              memory: 768M
+        - op: add
+          path: /services/signoz-telemetrykeeper-clickhousekeeper-0/deploy/resources
+          value:
+            limits:
+              cpus: "0.5"
+              memory: 384M
