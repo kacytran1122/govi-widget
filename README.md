@@ -256,22 +256,6 @@ pnpm dev
 
 ---
 
-### Team contributions
-
-Govi is built by a team of six. The table below records what each member owned. For the
-engineering roles, the commit history backing every line is public in this repository.
-
-| Member | Role | Contribution |
-|---|---|---|
-| [@kacytran1122](https://github.com/kacytran1122) | Frontend and Business Analysis | Builds the extension interface, and crawls procedure data from dichvucong.gov.vn to standardize the form corpus and keep the product stable. Also contributes to business analysis. |
-| Linh | Business Analysis | Leads business analysis: gathers requirements, works out the logic of each procedure, and makes sure the product fits the way administrative work is really done. |
-| [@moonflowertechie](https://github.com/moonflowertechie) | Infrastructure and Full-stack | Builds the GCP infrastructure in Terraform and Ansible, runs the CI/CD pipeline, and develops the civil-servant portal together with the backend API and its test suite. |
-| [@wuongg](https://github.com/wuongg) | AI Backend | Develops the backend AI services: OCR, semantic validation, and model integration through FPT AI Marketplace, along with the core configuration and tests. |
-| [@Vrioustai](https://github.com/Vrioustai) | Smart Search and Knowledge Corpus | Builds the smart-search engine and assembles the knowledge corpus for the 25 essential services of Project 06, including the legal-citation data behind it. |
-| [@nav0114](https://github.com/nav0114) | Extension Frontend and Form Data | Builds the extension interface and develops new features on top of it, and defines the procedure forms and the downloadable templates shipped with the extension. |
-
----
-
 ## Tiếng Việt
 
 **Trợ lý AI đồng hành cùng người dân trong mọi thủ tục hành chính. Nộp đúng ngay lần đầu.**
@@ -501,19 +485,3 @@ pnpm dev
 | [docs/policy-radar-spec.md](docs/policy-radar-spec.md) | "Luật đi tìm người": chính sách mới tìm đúng người thụ hưởng |
 | [CLAUDE.md](CLAUDE.md) | Quy ước kỹ thuật, bẫy đã gặp, việc đang mở |
 | [govi-infra/README.md](govi-infra/README.md) | Hạ tầng, deploy, vận hành |
-
----
-
-### Đóng góp của đội
-
-Govi do một đội sáu người xây dựng. Bảng dưới ghi phần việc mỗi người phụ trách. Với các
-vai trò kỹ thuật, lịch sử commit chứng minh cho từng dòng đều công khai trong repository này.
-
-| Thành viên | Vai trò | Đóng góp |
-|---|---|---|
-| [@kacytran1122](https://github.com/kacytran1122) | Frontend và Phân tích nghiệp vụ | Xây dựng giao diện extension, crawl dữ liệu thủ tục từ dichvucong.gov.vn để chuẩn hoá bộ form và giữ cho sản phẩm chạy ổn định. Đồng thời tham gia phân tích nghiệp vụ. |
-| Linh | Phân tích nghiệp vụ | Phụ trách chính phần phân tích nghiệp vụ: thu thập yêu cầu, làm rõ logic của từng thủ tục, và bảo đảm sản phẩm khớp với cách công việc hành chính diễn ra trên thực tế. |
-| [@moonflowertechie](https://github.com/moonflowertechie) | Hạ tầng và Full-stack | Dựng hạ tầng GCP bằng Terraform và Ansible, vận hành CI/CD, phát triển portal cho cán bộ cùng API backend và bộ test đi kèm. |
-| [@wuongg](https://github.com/wuongg) | AI Backend | Phát triển các dịch vụ AI phía backend: OCR, soát lỗi ngữ nghĩa, tích hợp model qua FPT AI Marketplace, cùng phần cấu hình lõi và test. |
-| [@Vrioustai](https://github.com/Vrioustai) | Smart Search và Kho tri thức | Xây dựng engine tìm kiếm thông minh và biên soạn kho tri thức cho 25 dịch vụ công thiết yếu của Đề án 06, gồm cả dữ liệu trích dẫn pháp lý đứng sau. |
-| [@nav0114](https://github.com/nav0114) | Frontend extension và Dữ liệu form | Xây dựng giao diện extension và phát triển thêm tính năng trên đó, đồng thời định nghĩa form cho các thủ tục và các biểu mẫu tải xuống đóng gói sẵn trong extension. |
