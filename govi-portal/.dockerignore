@@ -1,0 +1,17 @@
+# .env.local chứa token và cấu hình chạy thật — không có dòng này thì `COPY . .`
+# nướng thẳng nó vào image.
+.env
+.env.*
+!.env.example
+
+node_modules
+.next
+.git
+.github
+*.tsbuildinfo
+README.md
+CLAUDE.md
+AGENTS.md
+
+# Ảnh gốc để dựng favicon/og — không cần trong image chạy.
+design

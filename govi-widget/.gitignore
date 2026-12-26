@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+out/
+.env
+.env.local
+apps/web/public/widget.js
+apps/web/public/widget.js.map
+apps/extension/dist/
+*.log
+.DS_Store

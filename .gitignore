@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+**/.DS_Store
+
+# Build artifacts
+*.tsbuildinfo
+node_modules/
+
+# Bí mật hạ tầng — .env thật của Keycloak, không bao giờ commit
+govi-infra/.keycloak-secrets/
+
+# Khoá ký extension. .pem quyết định extension ID — ai có nó thì đóng gói được
+# bản .crx mang đúng ID của Govi. Đã từng lọt lên git một lần, đừng để lần hai.
+# Cài đặt không cần khoá: chrome://extensions → Load unpacked là đủ.
+*.pem
+*.crx
+
+# Kịch bản quay video demo — tài liệu nội bộ của đội, KHÔNG đẩy lên.
+# Nó ghi cả nợ kỹ thuật đang bật lúc quay (holdoutRate=0, cache 2s) và những
+# chỗ cố ý không nói trước ban giám khảo. Lọt ra ngoài là tự bắn vào chân.
+docs/VIDEO-SCRIPT.md
+docs/VIDEO-VOICEOVER.txt
+
+# Log hội thoại Claude Code — 16MB, là dấu vết làm việc của máy cá nhân, không
+# phải mã nguồn. Repo này công khai với ban giám khảo.
+docs/claude-logs/
+docs/claude-logs.zip

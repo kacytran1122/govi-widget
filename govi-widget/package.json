@@ -1,0 +1,14 @@
+{
+  "name": "govi",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "sync:catalog": "node scripts/sync-forms-catalog.mjs",
+    "sync:legal-basis": "node scripts/sync-legal-basis.mjs",
+    "test": "node apps/extension/tests/mount-poll.test.mjs && node apps/extension/tests/required-when.test.mjs && node apps/extension/tests/submit.test.mjs && node apps/extension/tests/forms-catalog.test.mjs && node apps/extension/tests/citations-audit.test.mjs && node apps/extension/tests/nudge.test.mjs && node apps/extension/tests/issue-source.test.mjs && node apps/extension/tests/tour.test.mjs && node apps/extension/tests/radar-link.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

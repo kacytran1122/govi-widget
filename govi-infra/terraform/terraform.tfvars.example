@@ -1,0 +1,16 @@
+# Chép thành terraform.tfvars rồi điền. File thật KHÔNG commit (.gitignore).
+
+# Project CÓ SẴN (đã gắn billing). Không tạo mới — xem chú thích trong project.tf.
+project_id = "dailymate-499908"
+
+region = "asia-southeast1"
+zone   = "asia-southeast1-a"
+
+api_domain    = "api.vietnamaichallenge-govi.team"
+portal_domain = "portal.vietnamaichallenge-govi.team"
+
+github_repos = [
+  "Cyra-Labs/govi-widget",
+  "Cyra-Labs/govi-backend",
+  "Cyra-Labs/govi-portal",
+]

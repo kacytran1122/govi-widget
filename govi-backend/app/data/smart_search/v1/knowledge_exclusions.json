@@ -1,0 +1,18 @@
+[
+  {
+    "procedure_id": "TTHC_003",
+    "title_vi": "nhánh Bộ Quốc phòng",
+    "chunk_type": "routing",
+    "source_chunk_type": "routing",
+    "reason": "No traceable source reference could be resolved from this legacy knowledge chunk.",
+    "legal_document_ids_detected": []
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "title_vi": "trẻ mới sinh nên dùng liên thông",
+    "chunk_type": "routing",
+    "source_chunk_type": "routing",
+    "reason": "No traceable source reference could be resolved from this legacy knowledge chunk.",
+    "legal_document_ids_detected": []
+  }
+]

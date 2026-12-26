@@ -1,0 +1,232 @@
+---
+# Dựng VM thành node swarm chạy được: docker, swarm 1 node, nginx + cert, script deploy.
+# Chạy lại bao nhiêu lần cũng được — mọi task đều idempotent.
+#
+#   ./ansible/run.sh
+- name: Dựng node Govi
+  hosts: govi
+  become: true
+
+  vars:
+    govi_dir: /opt/govi
+    # project_id / region / api_domain / portal_domain / auth_domain do run.sh bơm
+    # vào từ terraform output — không chép tay, không lệch với hạ tầng thật.
+
+    # Mọi domain có vhost trong govi.conf.template. Thêm domain mới = thêm một
+    # dòng ở đây (cert tự ký + thư mục cert đi theo), khỏi sửa ba chỗ rời rạc.
+    govi_domains:
+      - "{{ api_domain }}"
+      - "{{ portal_domain }}"
+      - "{{ auth_domain }}"
+      - "{{ obs_domain }}"
+
+  tasks:
+    # ── Docker ───────────────────────────────────────────────────────────────
+    - name: Cài gói nền
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+          - openssl
+          - cron
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Tải khoá GPG của Docker
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: "0644"
+
+    - name: Khai repo Docker
+      ansible.builtin.deb822_repository:
+        name: docker
+        types: [deb]
+        uris: https://download.docker.com/linux/ubuntu
+        suites: ["{{ ansible_distribution_release }}"]
+        components: [stable]
+        architectures: [amd64]
+        signed_by: /etc/apt/keyrings/docker.asc
+        state: present
+        enabled: true
+
+    - name: Cài Docker Engine
+      ansible.builtin.apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+        update_cache: true
+
+    # Trần log cho MỌI container: 5 file × 20MB = tối đa 100MB mỗi container.
+    # Không có file này thì driver json-file ghi không giới hạn — và đó ĐÃ làm
+    # sập production một lần (19/07/2026): ClickHouse của SigNoz mất keeper,
+    # crash-loop ném stack trace ~3GB/giờ, sau một đêm một file log phình 38GB
+    # lấp đầy đĩa 48GB. Đĩa đầy → containerd không tạo nổi snapshot → swarm từ
+    # chối mọi container mới → backend và keycloak-db chết theo, dù bản thân
+    # chúng không có lỗi gì.
+    #
+    # ⚠️ Đổi file này CHỈ có hiệu lực sau khi restart docker daemon, và swarm
+    # không hỗ trợ live-restore → restart daemon là restart hết container. Vì
+    # vậy KHÔNG notify restart ở đây; để nó ăn vào lần deploy/reboot kế tiếp.
+    # Lưu ý thêm: log-opts chỉ áp cho container TẠO MỚI, container đang chạy
+    # vẫn giữ cấu hình cũ tới khi được dựng lại.
+    - name: Đặt trần log cho docker daemon
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        mode: "0644"
+        content: |
+          {
+            "log-driver": "json-file",
+            "log-opts": {
+              "max-size": "20m",
+              "max-file": "5"
+            }
+          }
+
+    - name: Bật docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: started
+        enabled: true
+
+    # ── Swarm ────────────────────────────────────────────────────────────────
+    - name: Kiểm tra swarm đã bật chưa
+      ansible.builtin.command: docker info --format '{{ "{{" }}.Swarm.LocalNodeState{{ "}}" }}'
+      register: swarm_state
+      changed_when: false
+
+    - name: Khởi tạo swarm
+      ansible.builtin.command: >-
+        docker swarm init --advertise-addr {{ ansible_default_ipv4.address }}
+      when: swarm_state.stdout != "active"
+      changed_when: true
+
+    - name: Liệt kê mạng overlay
+      ansible.builtin.command: docker network ls --format '{{ "{{" }}.Name{{ "}}" }}'
+      register: docker_networks
+      changed_when: false
+
+    # Mạng dùng chung cho MỌI stack — nhờ nó nginx (stack govi) gọi được
+    # service portal (stack portal) bằng đúng tên service.
+    - name: Tạo mạng overlay govi-net
+      ansible.builtin.command: docker network create -d overlay --attachable govi-net
+      when: "'govi-net' not in docker_networks.stdout_lines"
+      changed_when: true
+
+    # ── Thư mục + cấu hình ───────────────────────────────────────────────────
+    - name: Tạo cây thư mục
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ govi_dir }}"
+        - "{{ govi_dir }}/nginx"
+        - "{{ govi_dir }}/certs"
+        - "{{ govi_dir }}/certbot"
+        - "{{ govi_dir }}/letsencrypt"
+
+    - name: Rải script vận hành
+      ansible.builtin.copy:
+        src: "files/{{ item }}"
+        dest: "{{ govi_dir }}/{{ item }}"
+        mode: "0755"
+      loop:
+        - deploy.sh
+        - issue-cert.sh
+        - renew-cert.sh
+
+    - name: Rải stack file và cấu hình nginx
+      ansible.builtin.copy:
+        src: "files/{{ item.src }}"
+        dest: "{{ govi_dir }}/{{ item.dest }}"
+        mode: "0644"
+      loop:
+        - { src: stack.yml, dest: stack.yml }
+        - { src: stack-portal.yml, dest: stack-portal.yml }
+        - { src: stack-keycloak.yml, dest: stack-keycloak.yml }
+        - { src: govi.conf.template, dest: nginx/govi.conf.template }
+      notify: Nạp lại nginx
+
+    # Manifest SigNoz do `foundryctl forge` sinh ra từ signoz/casting.yaml —
+    # KHÔNG sửa tay ở đây lẫn trên VM. Chép nguyên cây vì compose.yaml tham chiếu
+    # các file config theo đường dẫn TƯƠNG ĐỐI (ingester/…, telemetrystore/…),
+    # nên cấu trúc thư mục phải giữ y nguyên thì `docker stack deploy` mới nạp được.
+    - name: Rải manifest SigNoz
+      ansible.builtin.copy:
+        src: ../signoz/pours/deployment/
+        dest: "{{ govi_dir }}/signoz/"
+        mode: "0644"
+        directory_mode: "0755"
+
+    - name: Ghi biến môi trường dùng chung
+      ansible.builtin.template:
+        src: env.j2
+        dest: "{{ govi_dir }}/env"
+        mode: "0644"
+
+    # Bind mount của swarm: nếu đường dẫn chưa tồn tại docker tạo THƯ MỤC, mà mount
+    # thư mục vào /code/.env thì backend chết ngay lúc đọc config. Tạo sẵn file rỗng.
+    - name: Tạo sẵn file .env (không ghi đè nếu đã có)
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ govi_dir }}/{{ item }}"
+        mode: "0600"
+        force: false
+      loop:
+        - backend.env
+        - portal.env
+        - signoz.env
+        # keycloak.env KHÔNG được bind-mount (Keycloak không đọc .env) — deploy.sh
+        # source nó rồi export. Vẫn tạo sẵn để lần deploy đầu không chết vì thiếu file.
+        - keycloak.env
+
+    # ── Cert tự ký tạm ───────────────────────────────────────────────────────
+    # nginx không khởi động nếu thiếu file cert, mà certbot cần nginx đang chạy để
+    # trả lời thử thách HTTP-01. Cert tự ký cắt vòng lặp đó; issue-cert.sh ghi đè sau.
+    - name: Tạo thư mục cert từng domain
+      ansible.builtin.file:
+        path: "{{ govi_dir }}/certs/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ govi_domains }}"
+
+    - name: Sinh cert tự ký khi chưa có cert nào
+      ansible.builtin.command:
+        cmd: >-
+          openssl req -x509 -nodes -newkey rsa:2048 -days 3650
+          -keyout {{ govi_dir }}/certs/{{ item }}/privkey.pem
+          -out {{ govi_dir }}/certs/{{ item }}/fullchain.pem
+          -subj /CN={{ item }}
+        creates: "{{ govi_dir }}/certs/{{ item }}/fullchain.pem"
+      loop: "{{ govi_domains }}"
+
+    - name: Chỉnh quyền khoá riêng
+      ansible.builtin.file:
+        path: "{{ govi_dir }}/certs/{{ item }}/privkey.pem"
+        mode: "0600"
+      loop: "{{ govi_domains }}"
+
+    # ── Gia hạn cert ─────────────────────────────────────────────────────────
+    - name: Cron gia hạn cert hằng ngày
+      ansible.builtin.cron:
+        name: govi-renew-cert
+        minute: "17"
+        hour: "3"
+        user: root
+        job: "{{ govi_dir }}/renew-cert.sh >>/var/log/govi-renew.log 2>&1"
+
+  handlers:
+    - name: Nạp lại nginx
+      ansible.builtin.shell:
+        cmd: |
+          set -e
+          cid=$(docker ps -q -f name=govi_nginx | head -1)
+          if [ -n "$cid" ]; then docker exec "$cid" nginx -s reload; fi
+      changed_when: true

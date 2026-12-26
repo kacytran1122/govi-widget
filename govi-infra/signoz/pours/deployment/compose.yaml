@@ -1,0 +1,202 @@
+configs:
+  ingester-config:
+    file: ingester/ingester.yaml
+  manager-config:
+    file: ingester/opamp.yaml
+  telemetrykeeper-0:
+    file: telemetrykeeper/clickhousekeeper/keeper-0.yaml
+  telemetrystore-config-0-0:
+    file: telemetrystore/clickhouse/config-0-0.yaml
+  telemetrystore-functions:
+    file: telemetrystore/clickhouse/functions.yaml
+networks:
+  govi-net:
+    external: true
+    name: govi-net
+  signoz-network:
+    attachable: true
+    driver: overlay
+    name: signoz-network
+services:
+  ingester:
+    command:
+    - -c
+    - |
+      /signoz-otel-collector migrate sync check &&
+      /signoz-otel-collector --config=/etc/otel-collector-config.yaml --manager-config=/etc/opamp-config.yaml --copy-path=/var/tmp/collector-config.yaml
+    configs:
+    - source: ingester-config
+      target: /etc/otel-collector-config.yaml
+    - source: manager-config
+      target: /etc/opamp-config.yaml
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    entrypoint:
+    - /bin/sh
+    environment:
+    - SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+    - SIGNOZ_OTEL_COLLECTOR_TIMEOUT=10m
+    image: signoz/signoz-otel-collector:v0.144.6
+    networks:
+      govi-net:
+        aliases:
+        - signoz-ingester
+      signoz-network:
+        aliases:
+        - signoz-ingester
+  signoz-signoz-0:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+      restart_policy:
+        condition: on-failure
+    environment:
+    - SIGNOZ_SQLSTORE_PROVIDER=sqlite
+    - SIGNOZ_SQLSTORE_SQLITE_PATH=/var/lib/signoz/signoz.db
+    - SIGNOZ_TELEMETRYSTORE_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+    - SIGNOZ_TELEMETRYSTORE_PROVIDER=clickhouse
+    - SIGNOZ_USER_ROOT_EMAIL=admin@vietnamaichallenge-govi.team
+    - SIGNOZ_USER_ROOT_ENABLED=true
+    - SIGNOZ_USER_ROOT_ORG_NAME=govi
+    - SIGNOZ_USER_ROOT_PASSWORD=${SIGNOZ_ROOT_PASSWORD}
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 60s
+      test:
+      - CMD
+      - wget
+      - --spider
+      - -q
+      - http://localhost:8080/api/v1/health
+      timeout: 10s
+    image: signoz/signoz:v0.133.0
+    networks:
+      govi-net:
+        aliases:
+        - signoz-ui
+      signoz-network: {}
+    volumes:
+    - signoz-metastore-sqlite-0-data:/var/lib/signoz
+  signoz-telemetrykeeper-clickhousekeeper-0:
+    configs:
+    - source: telemetrykeeper-0
+      target: /etc/clickhouse-keeper/keeper.yaml
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 384M
+      restart_policy:
+        condition: on-failure
+    entrypoint:
+    - /usr/bin/clickhouse-keeper
+    - --config-file=/etc/clickhouse-keeper/keeper.yaml
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 40s
+      test:
+      - CMD
+      - clickhouse-keeper-client
+      - -h
+      - localhost
+      - -p
+      - "9181"
+      - -q
+      - ls
+      timeout: 10s
+    image: clickhouse/clickhouse-keeper:25.12.5
+    networks:
+    - signoz-network
+    volumes:
+    - signoz-telemetrykeeper-0-data:/var/lib/clickhouse-keeper
+  signoz-telemetrystore-clickhouse-0-0:
+    configs:
+    - source: telemetrystore-config-0-0
+      target: /etc/clickhouse-server/config-0-0.yaml
+    - source: telemetrystore-functions
+      target: /etc/clickhouse-server/functions.yaml
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2560M
+      restart_policy:
+        condition: on-failure
+    environment:
+    - CLICKHOUSE_SKIP_USER_SETUP=1
+    - CLICKHOUSE_CONFIG=/etc/clickhouse-server/config-0-0.yaml
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 40s
+      test:
+      - CMD
+      - wget
+      - --spider
+      - -q
+      - http://localhost:8123/ping
+      timeout: 10s
+    hostname: signoz-telemetrystore-clickhouse-0-0
+    image: clickhouse/clickhouse-server:25.12.5
+    networks:
+    - signoz-network
+    volumes:
+    - signoz-telemetrystore-0-0-data:/var/lib/clickhouse
+    - signoz-telemetrystore-user-scripts:/var/lib/clickhouse/user_scripts:ro
+  signoz-telemetrystore-clickhouse-user-scripts:
+    command:
+    - bash
+    - -c
+    - |-
+      version="v0.0.1"
+      node_os=$$(uname -s | tr '[:upper:]' '[:lower:]')
+      node_arch=$$(uname -m | sed s/aarch64/arm64/ | sed s/x86_64/amd64/)
+      echo "Fetching histogram-binary for $${node_os}/$${node_arch}"
+      cd /tmp
+      wget -O histogram-quantile.tar.gz "https://github.com/SigNoz/signoz/releases/download/histogram-quantile%2F$${version}/histogram-quantile_$${node_os}_$${node_arch}.tar.gz"
+      tar -xvzf histogram-quantile.tar.gz
+      mv histogram-quantile /var/lib/clickhouse/user_scripts/histogramQuantile
+    deploy:
+      mode: global
+      restart_policy:
+        condition: none
+    image: clickhouse/clickhouse-server:25.12.5
+    networks:
+    - signoz-network
+    volumes:
+    - signoz-telemetrystore-user-scripts:/var/lib/clickhouse/user_scripts
+  signoz-telemetrystore-migrator:
+    command:
+    - -c
+    - |
+      /signoz-otel-collector migrate ready &&
+      /signoz-otel-collector migrate bootstrap &&
+      /signoz-otel-collector migrate sync up &&
+      /signoz-otel-collector migrate async up
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        max_attempts: 3
+    entrypoint:
+    - /bin/sh
+    environment:
+    - SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+    - SIGNOZ_OTEL_COLLECTOR_TIMEOUT=10m
+    image: signoz/signoz-otel-collector:v0.144.6
+    networks:
+    - signoz-network
+version: "3"
+volumes:
+  signoz-metastore-sqlite-0-data: null
+  signoz-telemetrykeeper-0-data: null
+  signoz-telemetrystore-0-0-data: null
+  signoz-telemetrystore-user-scripts: null

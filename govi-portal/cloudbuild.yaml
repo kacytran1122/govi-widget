@@ -1,0 +1,38 @@
+# Build chạy TRÊN Cloud Build (hạ tầng Google), không tốn runner GitHub.
+# Gọi bằng: gcloud builds submit --config cloudbuild.yaml --substitutions=_IMAGE=...,SHORT_SHA=...
+steps:
+  # Kéo image :latest về làm cache — build sau không cài lại toàn bộ node_modules.
+  - name: gcr.io/cloud-builders/docker
+    id: pull-cache
+    entrypoint: bash
+    args:
+      - -c
+      - docker pull ${_IMAGE}:latest || exit 0
+
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args:
+      - build
+      - --cache-from=${_IMAGE}:latest
+      - --build-arg=BUILDKIT_INLINE_CACHE=1
+      - -t=${_IMAGE}:${SHORT_SHA}
+      - -t=${_IMAGE}:latest
+      - .
+
+images:
+  - ${_IMAGE}:${SHORT_SHA}
+  - ${_IMAGE}:latest
+
+# Build chạy dưới danh nghĩa SA của CI, không phụ thuộc SA mặc định của project
+# (SA mặc định có thể không được cấp quyền tự động tuỳ chính sách tổ chức).
+serviceAccount: projects/${PROJECT_ID}/serviceAccounts/${_SA}
+
+options:
+  # KHÔNG khai machineType: quota mặc định của project không cho chạy máy build
+  # lớn (E2_HIGHCPU_8) ở asia-southeast1 — Cloud Build trả FAILED_PRECONDITION.
+  # Máy mặc định build image này trong ~2 phút, không đáng để xin nâng quota.
+  #
+  # Dùng SA tự chọn thì Cloud Build BẮT BUỘC ghi log vào Cloud Logging.
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1200s

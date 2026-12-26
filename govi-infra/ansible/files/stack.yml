@@ -1,0 +1,108 @@
+# Stack "govi": nginx (TLS + reverse proxy) và backend (FastAPI).
+# Portal deploy bằng stack riêng (stack-portal.yml) để hai thứ lên xuống độc lập.
+#
+# Deploy: /opt/govi/deploy.sh backend <image>
+version: "3.8"
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - target: 80
+        published: 80
+        mode: host
+      - target: 443
+        published: 443
+        mode: host
+    environment:
+      # nginx entrypoint chạy envsubst trên /etc/nginx/templates/*.template
+      API_DOMAIN: ${API_DOMAIN}
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN}
+      AUTH_DOMAIN: ${AUTH_DOMAIN}
+      OBS_DOMAIN: ${OBS_DOMAIN}
+    volumes:
+      - /opt/govi/nginx:/etc/nginx/templates:ro
+      - /opt/govi/certs:/etc/nginx/certs:ro
+      - /opt/govi/certbot:/var/www/certbot
+    networks:
+      - govi-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+      update_config:
+        order: stop-first   # cổng 80/443 mode host, không thể có 2 bản cùng giữ
+
+  backend:
+    image: ${BACKEND_IMAGE}
+    # pydantic-settings của backend đọc thẳng file .env cạnh WORKDIR (/code).
+    # Nhờ vậy không phải liệt kê từng biến ở đây — thêm khoá mới chỉ cần sửa secret.
+    volumes:
+      - /opt/govi/backend.env:/code/.env:ro
+    environment:
+      # ── OpenTelemetry → SigNoz ───────────────────────────────────────────
+      # PHẢI khai ở đây chứ KHÔNG phải trong backend.env: `opentelemetry-instrument`
+      # (xem CMD trong Dockerfile của backend) đọc biến môi trường THẬT của tiến
+      # trình, nó chạy trước cả khi app import pydantic-settings nên không hề biết
+      # tới file .env. Cùng lý do với GOVI_API_URL của portal ở stack-portal.yml.
+      #
+      # Đây là địa chỉ nội bộ của hạ tầng, không phải bí mật → để trong stack file
+      # là đúng chỗ, không cần đi qua Secret Manager.
+      OTEL_SERVICE_NAME: govi-backend
+      # `signoz-ingester` là alias trên govi-net (đặt ở signoz/casting.yaml).
+      # Đi thẳng qua mạng overlay: không vòng ra nginx, không ra Internet.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://signoz-ingester:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment=production
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      # Đẩy log của app sang SigNoz và nhét trace_id vào từng dòng log, để bấm từ
+      # một trace ra đúng đám log của nó. Log ra stdout VẪN giữ nguyên
+      # (`docker service logs`) — xem chú thích trong app/core/logging_config.py.
+      OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: "true"
+      OTEL_PYTHON_LOG_CORRELATION: "true"
+    networks:
+      - govi-net
+    # Trần log 5×20MB = 100MB. Khai Ở ĐÂY chứ không chỉ dựa vào
+    # /etc/docker/daemon.json (đặt trong ansible/site.yml): daemon.json là mặc
+    # định toàn máy, chỉ đọc lại khi RESTART DOCKER DAEMON — mà swarm không hỗ
+    # trợ live-restore nên restart daemon là restart sạch mọi container. Khai ở
+    # service spec thì swarm áp ngay lúc tạo container, deploy rolling là xong,
+    # không đứt. Hai chỗ không đá nhau: cái này thắng cho service này, daemon.json
+    # phủ phần còn lại của máy.
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/').read()",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+      update_config:
+        order: start-first      # bản mới khoẻ rồi mới hạ bản cũ → deploy không đứt
+        failure_action: rollback
+        delay: 5s
+      rollback_config:
+        order: start-first
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2G
+
+networks:
+  govi-net:
+    external: true

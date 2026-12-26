@@ -1,0 +1,150 @@
+{
+  "TTHC_007": {
+    "phrases": [
+      "o to",
+      "oto",
+      "xe hoi",
+      "xe con",
+      "xe tai",
+      "xe ban tai"
+    ],
+    "message_vi": "Thủ tục này chỉ dành cho mô tô và xe gắn máy. Đăng ký xe ô tô là thủ tục khác, chưa nằm trong 25 dịch vụ công thiết yếu."
+  },
+  "TTHC_004": {
+    "phrases": [
+      "nguoi nuoc ngoai",
+      "the tam tru",
+      "mo cong ty",
+      "thanh lap cong ty",
+      "dang ky cong ty",
+      "mo doanh nghiep",
+      "thanh lap doanh nghiep",
+      "dang ky doanh nghiep",
+      "thanh lap ho kinh doanh",
+      "dang ky ho kinh doanh",
+      "cong ty tnhh"
+    ],
+    "message_vi": "Đăng ký tạm trú ở đây áp dụng cho công dân Việt Nam. Thẻ tạm trú cho người nước ngoài do cơ quan quản lý xuất nhập cảnh giải quyết, theo Luật Nhập cảnh."
+  },
+  "TTHC_005": {
+    "phrases": [
+      "nguoi nuoc ngoai",
+      "the tam tru",
+      "visa",
+      "thi thuc"
+    ],
+    "message_vi": "Thủ tục cư trú này áp dụng cho công dân Việt Nam. Giấy tờ cho người nước ngoài do cơ quan xuất nhập cảnh giải quyết."
+  },
+  "TTHC_003": {
+    "phrases": [
+      "chung chi hanh nghe",
+      "mo cong ty",
+      "thanh lap cong ty",
+      "dang ky cong ty",
+      "mo doanh nghiep",
+      "thanh lap doanh nghiep",
+      "dang ky doanh nghiep",
+      "thanh lap ho kinh doanh",
+      "dang ky ho kinh doanh",
+      "cong ty tnhh",
+      "mo quan",
+      "quan ca phe",
+      "quan cafe",
+      "quan an"
+    ],
+    "message_vi": "Đây là thủ tục cư trú cho cá nhân, không phải thủ tục đăng ký kinh doanh."
+  },
+  "TTHC_009": {
+    "phrases": [
+      "doi ten",
+      "cai chinh",
+      "thay doi ho tich",
+      "sua ten"
+    ],
+    "message_vi": "Đây là thủ tục ĐĂNG KÝ khai sinh. Thay đổi, cải chính hộ tịch (đổi tên, sửa thông tin đã ghi) là thủ tục khác."
+  },
+  "TTHC_001": {
+    "phrases": [
+      "tinh trang doc than",
+      "doc than",
+      "sang ten",
+      "ket hon"
+    ],
+    "message_vi": "Thủ tục này đã bãi bỏ và chỉ liên quan tới số CMND 9 số cũ. Việc bạn hỏi là thủ tục khác."
+  },
+  "TTHC_020": {
+    "phrases": [
+      "quoc te",
+      "lan dau",
+      "sat hach",
+      "thi bang",
+      "hoc lai xe",
+      "giay phep lao dong",
+      "giay phep xay dung",
+      "an toan thuc pham",
+      "giay phep an toan thuc pham",
+      "xay nha",
+      "cap phep xay dung"
+    ],
+    "message_vi": "Thủ tục này chỉ gồm cấp đổi và cấp lại giấy phép lái xe. Sát hạch cấp mới lần đầu và giấy phép lái xe quốc tế là thủ tục khác."
+  },
+  "TTHC_019": {
+    "phrases": [
+      "lan dau",
+      "cap moi",
+      "chuyen muc dich",
+      "nhan hieu",
+      "so huu tri tue"
+    ],
+    "message_vi": "Thủ tục này là đăng ký BIẾN ĐỘNG (cập nhật thông tin người đứng tên). Cấp giấy chứng nhận lần đầu hoặc chuyển mục đích sử dụng đất là thủ tục khác."
+  },
+  "TTHC_018": {
+    "phrases": [
+      "quyet toan",
+      "hoan thue",
+      "khai thue"
+    ],
+    "message_vi": "Thủ tục này là ĐĂNG KÝ thuế (cấp và cập nhật mã số thuế). Quyết toán và hoàn thuế thu nhập cá nhân là thủ tục khác."
+  },
+  "TTHC_024": {
+    "phrases": [
+      "nuoc sach",
+      "dong ho nuoc",
+      "cap nuoc"
+    ],
+    "message_vi": "Thủ tục này là cấp điện. Lắp đặt nước sạch do đơn vị cấp nước giải quyết."
+  },
+  "TTHC_025": {
+    "phrases": [
+      "nuoc sach",
+      "dong ho nuoc",
+      "cap nuoc"
+    ],
+    "message_vi": "Thủ tục này là hợp đồng mua bán điện. Dịch vụ nước sạch do đơn vị cấp nước giải quyết."
+  },
+  "TTHC_017": {
+    "phrases": [
+      "bao hiem xa hoi mot lan",
+      "rut bao hiem",
+      "bhxh mot lan"
+    ],
+    "message_vi": "Thủ tục này là gia hạn thẻ bảo hiểm y tế. Rút bảo hiểm xã hội một lần là thủ tục khác của cơ quan BHXH."
+  },
+  "TTHC_011": {
+    "phrases": [
+      "ly hon",
+      "thuan tinh",
+      "doc than"
+    ],
+    "message_vi": "Thủ tục này là đăng ký kết hôn. Ly hôn do Tòa án giải quyết, không phải thủ tục hành chính tại UBND."
+  },
+  "TTHC_023": {
+    "phrases": [
+      "chuyen muc dich",
+      "dat nong nghiep",
+      "dat o",
+      "giay phep xay dung"
+    ],
+    "message_vi": "Thủ tục này là trợ cấp thất nghiệp, không liên quan tới đất đai hay xây dựng."
+  }
+}

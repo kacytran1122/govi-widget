@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Govi — Trợ lý thủ tục hành chính",
+  "version": "0.6.0",
+  "description": "Chèn nút kê khai + form vào trang chi tiết thủ tục, và tìm kiếm thông minh (theo hồ sơ người dùng) trên trang kết quả — khớp giao diện Cổng Dịch vụ công.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://api.vietnamaichallenge-govi.team/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html*",
+        "https://dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html*",
+        "https://dichvucong.gov.vn/thu-tuc-hanh-chinh/*",
+        "http://localhost/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html*"
+      ],
+      "css": ["vendor/driver.css"],
+      "js": [
+        "vendor/driver.js",
+        "tour.js",
+        "forms.js",
+        "legal-basis.generated.js",
+        "citations.js",
+        "validate.js",
+        "ui.js",
+        "telemetry.js",
+        "insights.js",
+        "legal-explain.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html*",
+        "https://dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html*",
+        "http://localhost/p/home/dvc-ket-qua-thu-tuc.html*"
+      ],
+      "css": ["vendor/driver.css"],
+      "js": ["vendor/driver.js", "tour.js", "profile.js", "search.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://dichvucong.gov.vn/*", "https://vpcp.dichvucong.gov.vn/*"],
+      "css": ["vendor/driver.css"],
+      "js": ["vendor/driver.js", "tour.js", "radar.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["mau-don/*/*"],
+      "matches": [
+        "https://vpcp.dichvucong.gov.vn/*",
+        "https://dichvucong.gov.vn/*",
+        "http://localhost/*"
+      ]
+    }
+  ]
+}

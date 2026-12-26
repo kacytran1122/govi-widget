@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "Bộ eval blind — câu hỏi viết tự nhiên, KHÔNG copy alias trong procedure_cards.json. Dùng để regression, không phải con số marketing.",
+  "cases": [
+    {
+      "id": "blind-01",
+      "query": "vừa sinh con cần làm giấy tờ gì",
+      "expect_outcome": "result",
+      "expect_in_top5": ["1.001193"]
+    },
+    {
+      "id": "blind-02",
+      "query": "mất căn cước làm lại thẻ",
+      "expect_outcome": "result",
+      "expect_in_top5": ["2.001194", "TTHC_002"]
+    },
+    {
+      "id": "blind-03",
+      "query": "đăng ký thường trú về quê",
+      "expect_outcome": "result",
+      "expect_in_top5": ["1.004222", "TTHC_003", "1.004193"]
+    },
+    {
+      "id": "blind-04",
+      "query": "tạm trú nhà người thân vài tháng",
+      "expect_outcome": "result",
+      "expect_in_top5": ["1.004194", "TTHC_004"]
+    },
+    {
+      "id": "blind-05",
+      "query": "xin visa đi mỹ",
+      "expect_outcome": "out_of_scope"
+    },
+    {
+      "id": "blind-06",
+      "query": "đăng ký xe máy vừa mua",
+      "expect_outcome": "result",
+      "expect_in_top5": ["TTHC_007"]
+    }
+  ]
+}

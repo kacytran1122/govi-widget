@@ -1,0 +1,221 @@
+/*
+ * Trang đăng nhập là chỗ DUY NHẤT trong portal cần media query (bố cục hai cột
+ * xếp chồng lại trên máy nhỏ) và keyframes — hai thứ không viết được bằng
+ * `style` inline như phần còn lại của app. Nên riêng trang này dùng CSS Module.
+ *
+ * KHÔNG hardcode màu ở đây: mọi giá trị đọc từ biến `--gv-*` do `page.tsx` gán
+ * từ `lib/theme.ts`, để `theme.ts` vẫn là nguồn màu duy nhất.
+ */
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--gv-surface);
+}
+
+/* ─── Cột thương hiệu ─────────────────────────────────────────────────────── */
+
+.brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 56px clamp(40px, 5vw, 76px);
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(150deg, var(--gv-accent) 0%, var(--gv-accent-strong) 100%);
+}
+
+/* Vòng sáng chìm phía sau linh vật — cùng ngôn ngữ với vòng tròn trong ảnh og. */
+.halo {
+  position: absolute;
+  inset: auto auto -22% -18%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.mascot {
+  align-self: flex-start;
+  height: clamp(200px, 34vh, 330px);
+  width: auto;
+  /* Ảnh linh vật có lề trong suốt sẵn — kéo sát lại để nó đứng trên tiêu đề. */
+  margin: 0 0 -16px -18px;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.28));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.headline {
+  position: relative;
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  position: relative;
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.points {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: var(--gv-radius-pill);
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(2px);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  flex: none;
+}
+
+/* ─── Cột biểu mẫu ────────────────────────────────────────────────────────── */
+
+.formSide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--gv-canvas);
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.markRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mark {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--gv-ink);
+}
+
+.kicker {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--gv-ink-muted);
+}
+
+.panel {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-card);
+  padding: 28px;
+  box-shadow: var(--gv-shadow);
+}
+
+.panelTitle {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--gv-ink);
+}
+
+.panelLede {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gv-ink-muted);
+}
+
+.legal {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gv-ink-faint);
+}
+
+/* ─── Máy nhỏ: bỏ cột thương hiệu, giữ đúng biểu mẫu ──────────────────────── */
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .formSide {
+    background: var(--gv-surface);
+  }
+
+  /* Không còn cột thương hiệu thì linh vật chuyển sang đứng cạnh tên portal. */
+  .mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .panel {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot {
+    animation: none;
+  }
+}

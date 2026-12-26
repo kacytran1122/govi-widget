@@ -1,0 +1,103 @@
+{
+  "release_id": "de_an_06_2022-smart-search",
+  "release_version": "1.0.0-draft",
+  "built_at": "2026-07-18",
+  "curation_version": "2026-07-18f",
+  "scope": {
+    "catalogue_procedures": 25,
+    "detailed_procedures": [
+      "TTHC_001",
+      "TTHC_002",
+      "TTHC_003",
+      "TTHC_004",
+      "TTHC_005",
+      "TTHC_006"
+    ],
+    "detailed_procedure_count": 6
+  },
+  "counts": {
+    "procedure_cards": 25,
+    "knowledge_chunks": 108,
+    "chunks_by_type": {
+      "caveat": 1,
+      "channel": 2,
+      "channel_fee": 1,
+      "conflict": 1,
+      "documents": 2,
+      "eligibility": 3,
+      "exception": 2,
+      "fee": 1,
+      "legal": 1,
+      "lifecycle": 1,
+      "negative": 4,
+      "negative_correction": 1,
+      "obligation": 1,
+      "overview": 11,
+      "process": 3,
+      "replacement": 1,
+      "requirements": 1,
+      "routing": 4,
+      "situation": 67
+    },
+    "citation_eligible_knowledge_chunks": 41,
+    "situation_chunks": 67,
+    "sources": 39,
+    "evaluation_cases": 100,
+    "no_diacritic_regression_cases": 24,
+    "excluded_knowledge_chunks": 2,
+    "verified_form_rules": 0,
+    "excluded_precheck_rules": 19
+  },
+  "safety_contract": {
+    "situation_chunks": "routing_only_never_cite",
+    "form_rules": "include_only_when_form_state_field_verified",
+    "superseded_procedure": "explain_and_redirect_never_suggest_for_application",
+    "pii": "corpus contains no real citizen records; profile data is outside this release"
+  },
+  "input_paths": [
+    "data-pipeline/datasets/de_an_06_2022/procedure_index.json",
+    "data-pipeline/datasets/de_an_06_2022/smart_search/curation.json",
+    "data-pipeline/datasets/de_an_06_2022/procedures/TTHC_001..006"
+  ],
+  "files": {
+    "procedure_cards.json": {
+      "sha256": "5b5fafd38aee67150a408613cb665a2e9468036e355c6eb34afd4b5ced068157"
+    },
+    "knowledge_chunks.jsonl": {
+      "sha256": "77cecfc20326c376f5af2f61cb0697c4bfbdb5b7d2a05324e999454f1d4f05f3"
+    },
+    "sources.json": {
+      "sha256": "5043fd9dfbaef8548bc8232f92218e6e8e241af0002010e4bb47627a3e8dae71"
+    },
+    "domain_lexicon.json": {
+      "sha256": "b9f717ba496e9e5b6b6d1bb4e6c0ef255bc24ea2bd2c5690ade438366b156433"
+    },
+    "routing_rules.json": {
+      "sha256": "eec37ef8247c5cd31fd53c2e502424ecdc45f2ea90c03af7df713c063c80274f"
+    },
+    "scope_exclusions.json": {
+      "sha256": "3adabb80b39febe0ba8fc4137e54a8fb4b5bedb3d5ed862a75a0d5557883c270"
+    },
+    "guidance_blocks.json": {
+      "sha256": "786536051b1bd431f8c81f30649308fc1de4ed35ee53bcbca512bc80fa575c6c"
+    },
+    "eval_cases.jsonl": {
+      "sha256": "b7c73f7915744588ef34aef217338ca04e458c192e783640a7e919b652f90e9a"
+    },
+    "no_diacritic_regression.jsonl": {
+      "sha256": "1ee2893a367f6462e7be258e273d41ae23272795321633620e3026930c0faeca"
+    },
+    "knowledge_exclusions.json": {
+      "sha256": "b484ede5bb53142af95506d83b52f4e083caffdb19c4a56b7b0dc40f41720986"
+    },
+    "verified_form_rules.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "precheck_exclusions.json": {
+      "sha256": "57844d07811f9f97cd73b92f6303b5622fd53cf520522475d47559d4ddca7d54"
+    },
+    "QUALITY_REPORT.md": {
+      "sha256": "d8aeb8ff6cc2cf39c5b2fac9072cb42f70c2ac901d13677f629c6174c083314b"
+    }
+  }
+}

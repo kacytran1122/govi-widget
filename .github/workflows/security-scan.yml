@@ -1,0 +1,112 @@
+name: Quét bảo mật — Trivy
+
+# Quét MÃ NGUỒN (không phải image): thư viện dính CVE, bí mật lỡ commit, và cấu
+# hình hạ tầng sai (Dockerfile, Terraform, compose của govi-infra).
+#
+# Chạy cả theo lịch, không chỉ khi có commit: CVE mới được công bố mỗi ngày, một
+# repo đứng yên vẫn có thể mục dần. Không có lượt chạy định kỳ thì ngày ta biết
+# mình dính lỗ hổng là ngày có người sửa code — hoàn toàn ngẫu nhiên.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # 02:00 UTC thứ Hai hằng tuần (09:00 giờ VN).
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Chạy Trivy bằng image chính chủ trên GHCR, KHÔNG dùng aquasecurity/trivy-action.
+# Action đó cài binary qua contrib/install.sh tải từ GitHub Releases và bước này
+# đã đổ thật ở lượt chạy đầu ("found version ... " rồi exit 1) — tải release qua
+# API GitHub trên runner chung hay dính rate limit. Image GHCR kéo được không cần
+# đăng nhập và phiên bản ghim cứng, nên lượt chạy lặp lại được.
+env:
+  TRIVY: >-
+    docker run --rm
+    -v ${{ github.workspace }}:/work -w /work
+    -v /tmp/trivy-cache:/root/.cache/trivy
+    ghcr.io/aquasecurity/trivy:0.68.2
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # DB lỗ hổng tải một lần rồi ba bước dưới dùng chung qua /tmp/trivy-cache.
+      - name: Chuẩn bị thư mục cache
+        run: mkdir -p /tmp/trivy-cache
+
+      # BƯỚC BÁO CÁO — luôn exit 0. Mục đích là in ra toàn cảnh để người đọc log
+      # thấy được, kể cả những lỗi ta cố ý không chặn. Cổng chặn nằm ở bước sau.
+      - name: Báo cáo toàn bộ phát hiện
+        run: |
+          $TRIVY fs . \
+            --scanners vuln,secret,misconfig \
+            --severity MEDIUM,HIGH,CRITICAL \
+            --exit-code 0 \
+            --ignorefile /work/.trivyignore.yaml \
+            --no-progress --skip-version-check \
+            --format table --output /work/trivy-report.txt
+
+      - name: Đưa báo cáo vào tóm tắt lượt chạy
+        if: always()
+        run: |
+          {
+            echo '## Trivy — quét mã nguồn'
+            echo
+            if [ -s trivy-report.txt ]; then
+              echo '```'
+              # Cắt bớt: tóm tắt của GitHub Actions giới hạn 1MB, báo cáo đầy đủ
+              # vẫn nằm trong artifact bên dưới.
+              head -c 200000 trivy-report.txt
+              echo '```'
+            else
+              echo 'Không phát hiện gì ở mức MEDIUM trở lên.'
+            fi
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Lưu báo cáo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.txt
+          retention-days: 30
+          if-no-files-found: ignore
+
+      # CỔNG 1 — BÍ MẬT: chặn cứng, không có ngoại lệ. Một khoá API lọt vào lịch
+      # sử git là coi như đã lộ, dù có commit xoá ngay sau đó. Toàn bộ bí mật thật
+      # của Govi nằm ở Secret Manager (xem CLAUDE.md §Hạ tầng) nên bước này lẽ ra
+      # không bao giờ đỏ — đỏ tức là có chuyện thật.
+      - name: Cổng chặn — bí mật lọt vào repo
+        run: |
+          $TRIVY fs . \
+            --scanners secret \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --ignorefile /work/.trivyignore.yaml \
+            --no-progress --skip-version-check
+
+      # CỔNG 2 — THƯ VIỆN: chỉ chặn CRITICAL và chỉ khi ĐÃ CÓ BẢN VÁ
+      # (--ignore-unfixed). Chặn cả lỗi chưa có bản vá thì CI đỏ vĩnh viễn mà
+      # không ai làm gì được, rồi cả đội học cách bỏ qua màu đỏ — tệ hơn là không
+      # quét. HIGH vẫn hiện ở báo cáo trên để còn xử lý chủ động.
+      - name: Cổng chặn — thư viện dính CVE nghiêm trọng đã có bản vá
+        run: |
+          $TRIVY fs . \
+            --scanners vuln \
+            --severity CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            --ignorefile /work/.trivyignore.yaml \
+            --no-progress --skip-version-check

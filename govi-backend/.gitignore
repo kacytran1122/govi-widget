@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtualenv
+.venv/
+# .venv312 — venv Python 3.12 để chạy test ĐÚNG bản Python của container.
+# (gitignore không có comment cùng dòng: viết sau pattern là thành một phần pattern)
+.venv*/
+venv/
+
+# Env / secrets
+.env
+
+# DB local
+*.db
+*.sqlite3
+
+# Bản .env chạy thật — đẩy lên Secret Manager, tuyệt đối không commit
+.env.prod

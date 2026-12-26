@@ -1,0 +1,98 @@
+# Stack "keycloak": máy chủ định danh + Postgres riêng của nó.
+#
+# Deploy: /opt/govi/deploy.sh keycloak
+#
+# Vì sao Postgres riêng chứ không dùng chung Neon: dữ liệu định danh (realm, user,
+# phiên) tách hẳn dữ liệu nghiệp vụ, và lúc đăng nhập không phải đi ra mạng ngoài.
+#
+# ── Khác biệt với hai stack kia: biến môi trường ──
+# backend/portal đọc thẳng file .env được bind-mount, nên stack file không cần
+# liệt kê biến nào. Keycloak thì KHÔNG đọc .env — nó chỉ nhận biến môi trường thật.
+# Mà `docker stack deploy` LỜ ĐI `env_file:` (đó là tính năng của compose, không
+# phải swarm). Nên deploy.sh `source` /opt/govi/keycloak.env rồi export, và swarm
+# nội suy ${...} dưới đây lúc deploy.
+#
+# Đánh đổi: giá trị sau khi nội suy nằm trong service spec, ai vào được VM và chạy
+# `docker service inspect` là đọc được. Chấp nhận trên VM một chủ — đổi lại không
+# phải dựng docker secret cho một dịch vụ.
+version: "3.8"
+
+services:
+  keycloak-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+      # Neon/PgBouncer không dính ở đây — đây là Postgres thuần trên máy.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - keycloak-db-data:/var/lib/postgresql/data
+    networks:
+      - govi-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+      update_config:
+        order: stop-first   # một volume, không thể có 2 bản cùng ghi
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7
+    # `start` (không --optimized) để Keycloak tự chạy bước build khi thấy KC_DB
+    # khác mặc định. Chậm thêm ~30-60s lúc khởi động, đổi lấy việc không phải
+    # bảo trì một image tự đóng gói.
+    command: ["start"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL_HOST: keycloak-db
+      KC_DB_URL_DATABASE: keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+
+      # nginx đã cắt TLS ở ngoài; Keycloak nhận HTTP nhưng phải biết URL công khai
+      # để sinh đúng `issuer` trong token và đúng link trong admin console.
+      KC_HOSTNAME: https://${AUTH_DOMAIN}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+
+      KC_HEALTH_ENABLED: "true"
+
+      # Quản trị viên của realm master (KHÁC tài khoản admin của portal ở realm govi).
+      # Chỉ có tác dụng lần khởi động đầu, khi DB còn trống.
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+
+      JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx1024m"
+    networks:
+      - govi-net
+    # KHÔNG khai depends_on — swarm lờ đi. Nếu Keycloak lên trước Postgres nó sẽ
+    # chết vì không nối được DB, rồi restart_policy dựng lại cho tới khi DB sẵn sàng.
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 10s
+      update_config:
+        order: stop-first
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+
+volumes:
+  keycloak-db-data:
+
+networks:
+  govi-net:
+    external: true

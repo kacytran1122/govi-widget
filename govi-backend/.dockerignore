@@ -1,0 +1,21 @@
+# QUAN TRỌNG: .env chứa chuỗi kết nối Neon + khoá Anthropic. Không có file này
+# thì `COPY . .` nướng thẳng bí mật vào image — ai kéo được image là đọc được.
+.env
+.env.*
+!.env.example
+
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+.git
+.github
+tests
+docs
+docker-compose.yml
+Makefile
+README.md

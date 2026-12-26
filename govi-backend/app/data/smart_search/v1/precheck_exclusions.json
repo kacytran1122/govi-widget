@@ -1,0 +1,116 @@
+[
+  {
+    "procedure_id": "TTHC_002",
+    "rule_id": "OPR_ROUTE_CAP_LAI_CAP_DOI",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_002",
+    "rule_id": "OPR_BIOMETRIC_GATING",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_002",
+    "rule_id": "OPR_REPRESENTATION_PROOF",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_002",
+    "rule_id": "OPR_DATA_CONSISTENCY",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_002",
+    "rule_id": "OPR_DC02_FORM",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "rule_id": "OPR_CT01_REQUIRED",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "rule_id": "OPR_OWNERSHIP_EVIDENCE",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "rule_id": "OPR_RELATION_EVIDENCE",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_003",
+    "rule_id": "OPR_RENTAL_AND_CONSENT",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "rule_id": "OPR_CT01_REQUIRED",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "rule_id": "OPR_RENTAL_DOC",
+    "rule_state": "active",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "rule_id": "OPR_ACCOMMODATION_EVIDENCE",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "rule_id": "OPR_STAY_DURATION",
+    "rule_state": "active",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_004",
+    "rule_id": "OPR_ORGANIZATION_LIST",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_005",
+    "rule_id": "OPR_TEMP_ABSENCE_CONTENT",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_005",
+    "rule_id": "OPR_SUPERVISION_CONSENT",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_006",
+    "rule_id": "OPR_NOTIFICATION_CONTENT",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_006",
+    "rule_id": "OPR_NOTIFICATION_DEADLINE",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  },
+  {
+    "procedure_id": "TTHC_006",
+    "rule_id": "OPR_ABSENT_HOUSEHOLD",
+    "rule_state": "checklist_only",
+    "reason": "No form for this procedure is field_verified; do not run a field-level pre-submission check."
+  }
+]

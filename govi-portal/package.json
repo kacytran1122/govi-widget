@@ -1,0 +1,41 @@
+{
+  "name": "govi-portal",
+  "version": "0.1.0",
+  "private": true,
+  "// packageManager": "Ghim đúng bản pnpm của máy dev. Không ghim thì corepack trong Docker kéo pnpm 11 mới nhất, và chính sách minimumReleaseAge của nó chặn mọi package publish dưới 24h (electron-to-chromium) → build đổ dù lockfile hợp lệ.",
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "// pnpm.overrides": "next 16.2.10 ghim cứng postcss 8.4.31, bản đó dính CVE-2026-41305 (XSS do escape sai thẻ đóng style). Ghim đè lên 8.5.10 — cùng major, API không đổi. Bỏ dòng này khi next tự nâng.",
+  "pnpm": {
+    "overrides": {
+      "postcss": "^8.5.10"
+    }
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.2",
+    "@ant-design/nextjs-registry": "^1.3.0",
+    "antd": "^6.5.1",
+    "apexcharts": "^6.0.0",
+    "dayjs": "^1.11.21",
+    "driver.js": "^1.8.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-apexcharts": "^2.1.1",
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "typescript": "^5"
+  }
+}
